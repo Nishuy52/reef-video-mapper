@@ -6,6 +6,7 @@ from pathlib import Path
 
 from reefmap import __version__
 from reefmap.las import ply_to_las
+from reefmap.recording_segments import find_usable_segments, write_segments_json
 from reefmap.survey_cloud import DEFAULT_MAPPING, make_survey_cloud
 
 
@@ -39,6 +40,21 @@ def main(argv: Sequence[str] | None = None) -> None:
     survey_cloud.add_argument("--begin", type=float, help="the begin time in seconds")
     survey_cloud.add_argument("--end", type=float, help="the end time in seconds")
 
+    segments = subcommands.add_parser(
+        "usable-segments", help="Find the Usable Segments of one Recording."
+    )
+    segments.add_argument("recording", type=Path, help="the Recording")
+    segments.add_argument("--out", type=Path, required=True, help="the JSON file to write")
+    segments.add_argument(
+        "--sample-fps", type=float, default=2.0, help="the sampled frames in each second"
+    )
+    segments.add_argument(
+        "--min-length", type=float, default=30.0, help="the minimum segment length in seconds"
+    )
+    segments.add_argument(
+        "--max-gap", type=float, default=5.0, help="the maximum gap in a segment in seconds"
+    )
+
     args = parser.parse_args(argv)
     if args.subcommand == "export-las":
         ply_to_las(args.ply, args.las)
@@ -52,3 +68,13 @@ def main(argv: Sequence[str] | None = None) -> None:
             end=args.end,
         )
         print(las_path)
+    elif args.subcommand == "usable-segments":
+        result = find_usable_segments(
+            args.recording,
+            sample_fps=args.sample_fps,
+            min_length=args.min_length,
+            max_gap=args.max_gap,
+        )
+        write_segments_json(result, args.out)
+        for begin, end in result.segments:
+            print(f"{begin:.1f} {end:.1f}")
