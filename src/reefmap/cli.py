@@ -8,6 +8,7 @@ from reefmap import __version__
 from reefmap.las import ply_to_las
 from reefmap.recording_segments import find_usable_segments, write_segments_json
 from reefmap.survey_cloud import DEFAULT_MAPPING, make_survey_cloud
+from reefmap.virtual_views import cut_virtual_views
 
 
 def main(argv: Sequence[str] | None = None) -> None:
@@ -55,6 +56,17 @@ def main(argv: Sequence[str] | None = None) -> None:
         "--max-gap", type=float, default=5.0, help="the maximum gap in a segment in seconds"
     )
 
+    views = subcommands.add_parser(
+        "virtual-views", help="Cut flat Virtual Views from an equirectangular 360° Recording."
+    )
+    views.add_argument("recording", type=Path, help="the equirectangular .mp4 Recording")
+    views.add_argument("--out", type=Path, required=True, help="the output directory")
+    views.add_argument("--width", type=int, default=1280, help="the width of each view")
+    views.add_argument("--height", type=int, default=960, help="the height of each view")
+    views.add_argument(
+        "--h-fov", type=float, default=90.0, help="the horizontal field of view in degrees"
+    )
+
     args = parser.parse_args(argv)
     if args.subcommand == "export-las":
         ply_to_las(args.ply, args.las)
@@ -78,3 +90,9 @@ def main(argv: Sequence[str] | None = None) -> None:
         write_segments_json(result, args.out)
         for begin, end in result.segments:
             print(f"{begin:.1f} {end:.1f}")
+    elif args.subcommand == "virtual-views":
+        paths = cut_virtual_views(
+            args.recording, args.out, h_fov=args.h_fov, width=args.width, height=args.height
+        )
+        for path in paths:
+            print(path)
