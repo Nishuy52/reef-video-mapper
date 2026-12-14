@@ -74,3 +74,29 @@ This step does not use a GPU. Do it in a CPU job, because on the login node each
 3. Give these times to the Survey Cloud job with `--begin` and `--end`.
 
 The limits that classify the frames are first estimates. The `frames` list in `segments.json` gives the scores of each sampled frame, so that you can examine the limits.
+
+## Use an Insta360 Recording
+
+DeepReefMap cannot read a 360° Recording. Cut it into Virtual Views first.
+
+1. Export the Recording from Insta360 Studio as an equirectangular `.mp4` file.
+2. Put the file on the cluster, for example in `~/reef-data/<site>/<survey>/`.
+3. Submit a CPU job that cuts the Virtual Views:
+
+   ```bash
+   sbatch -p normal -t 3:00:00 -c 8 --mem=16G --wrap "uv run --project ~/reef-video-mapper --no-sync reefmap virtual-views ~/reef-data/<site>/<survey>/VID_360.mp4 --out ~/reef-views/<survey>"
+   ```
+
+4. Go to the output directory. DeepReefMap reads the camera profile from `camera_profiles/` in this directory.
+
+   ```bash
+   cd ~/reef-views/<survey>
+   ```
+
+5. Submit one Survey Cloud job for each Virtual View. Use the camera profile `virtual_view`:
+
+   ```bash
+   sbatch ~/reef-video-mapper/scripts/cluster/survey_cloud.sbatch ~/reef-runs/<survey>-yaw000 virtual_view VID_360_yaw000_pitch-30.mp4
+   ```
+
+The default views look to the front, the left, the right and the back at 30° down, and straight down. Each view is 1280 × 960 pixels with a horizontal field of view of 90°.
