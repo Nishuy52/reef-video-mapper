@@ -6,6 +6,7 @@ from pathlib import Path
 
 from reefmap import __version__
 from reefmap.las import ply_to_las
+from reefmap.survey_cloud import DEFAULT_MAPPING, make_survey_cloud
 
 
 def main(argv: Sequence[str] | None = None) -> None:
@@ -22,6 +23,32 @@ def main(argv: Sequence[str] | None = None) -> None:
     export_las.add_argument("ply", type=Path, help="the PLY file from DeepReefMap")
     export_las.add_argument("las", type=Path, help="the LAS file to write")
 
+    survey_cloud = subcommands.add_parser(
+        "survey-cloud", help="Make a Survey Cloud from the Recordings of one Survey."
+    )
+    survey_cloud.add_argument(
+        "recordings", type=Path, nargs="+", help="the Recordings, in the sequence of the Survey"
+    )
+    survey_cloud.add_argument(
+        "--camera-profile", required=True, help="the DeepReefMap camera profile"
+    )
+    survey_cloud.add_argument("--out", type=Path, required=True, help="the output directory")
+    survey_cloud.add_argument(
+        "--mapping", default=DEFAULT_MAPPING, help="the DeepReefMap mapping backend"
+    )
+    survey_cloud.add_argument("--begin", type=float, help="the start time in seconds")
+    survey_cloud.add_argument("--end", type=float, help="the stop time in seconds")
+
     args = parser.parse_args(argv)
     if args.subcommand == "export-las":
         ply_to_las(args.ply, args.las)
+    elif args.subcommand == "survey-cloud":
+        las_path = make_survey_cloud(
+            args.recordings,
+            camera_profile=args.camera_profile,
+            out_dir=args.out,
+            mapping=args.mapping,
+            begin=args.begin,
+            end=args.end,
+        )
+        print(las_path)

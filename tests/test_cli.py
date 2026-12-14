@@ -42,3 +42,37 @@ def test_export_las_writes_a_las_file(tmp_path):
     main(["export-las", str(tmp_path / "cloud.ply"), str(tmp_path / "cloud.las")])
 
     assert len(laspy.read(tmp_path / "cloud.las").points) == 1
+
+
+def test_survey_cloud_gives_the_options_to_the_stage(tmp_path, monkeypatch):
+    from reefmap import cli
+
+    received = {}
+
+    def fake_make_survey_cloud(recordings, **options):
+        received["recordings"] = recordings
+        received.update(options)
+        return tmp_path / "out" / "survey_cloud.las"
+
+    monkeypatch.setattr(cli, "make_survey_cloud", fake_make_survey_cloud)
+
+    main(
+        [
+            "survey-cloud",
+            "a.MP4",
+            "b.MP4",
+            "--camera-profile",
+            "gopro_hero_10",
+            "--out",
+            str(tmp_path / "out"),
+            "--begin",
+            "5",
+        ]
+    )
+
+    assert [str(path) for path in received["recordings"]] == ["a.MP4", "b.MP4"]
+    assert received["camera_profile"] == "gopro_hero_10"
+    assert received["out_dir"] == tmp_path / "out"
+    assert received["mapping"] == "lingbot_map"
+    assert received["begin"] == 5.0
+    assert received["end"] is None
