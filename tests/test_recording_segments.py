@@ -4,15 +4,20 @@ import json
 
 import imageio_ffmpeg
 import numpy as np
+from frame_images import open_water, reef
 
 from reefmap.recording_segments import find_usable_segments, write_segments_json
 
 FPS = 10
 
 
+# The width and the height must be multiples of 16 for the encoder.
+SIZE = (320, 176)
+
+
 def _write_video(path, frames):
     writer = imageio_ffmpeg.write_frames(
-        str(path), (160, 96), fps=FPS, quality=9, macro_block_size=16, ffmpeg_log_level="error"
+        str(path), SIZE, fps=FPS, quality=9, macro_block_size=16, ffmpeg_log_level="error"
     )
     writer.send(None)
     for frame in frames:
@@ -20,17 +25,14 @@ def _write_video(path, frames):
     writer.close()
 
 
-def _reef_frames(seconds, seed=0):
-    rng = np.random.default_rng(seed)
-    for _ in range(seconds * FPS):
-        yield rng.integers(0, 256, size=(96, 160, 3), dtype=np.uint8)
+def _reef_frames(seconds):
+    for index in range(seconds * FPS):
+        yield reef(seed=index // FPS)[: SIZE[1]]
 
 
 def _water_frames(seconds):
     for _ in range(seconds * FPS):
-        frame = np.zeros((96, 160, 3), dtype=np.uint8)
-        frame[...] = (10, 70, 140)
-        yield frame
+        yield open_water(particles=5)[: SIZE[1]]
 
 
 def test_find_usable_segments_finds_the_reef_between_open_water(tmp_path):
