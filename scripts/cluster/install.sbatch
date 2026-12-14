@@ -19,9 +19,9 @@ cd "${REEFMAP_ROOT:-$HOME/reef-video-mapper}"
 export UV_LINK_MODE=copy
 export PATH="$HOME/.local/bin:$PATH"
 
-# Install uv in ~/.local/bin if it is not there.
+# Install uv 0.13.15 in ~/.local/bin if it is not there. This is the version that made uv.lock.
 if ! command -v uv >/dev/null 2>&1; then
-    curl -LsSf https://astral.sh/uv/install.sh | sh
+    curl -LsSf https://astral.sh/uv/0.13.15/install.sh | sh
 fi
 
 uv --version
