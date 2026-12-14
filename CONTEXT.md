@@ -1,17 +1,17 @@
 # Reef Video Mapping
 
-Turns underwater video from recreational dives into metric 3D point clouds of reefs, for people exploring in a browser and for robots navigating.
+This context changes underwater video from recreational dives into metric 3D point clouds of reefs. People examine the clouds in a web browser. Robots use the clouds to navigate.
 
 ## Language
 
 ### Capture
 
 **Site**:
-A fixed reef location that is mapped one or more times.
+A reef area that does not move. Divers can record it one time or many times.
 _Avoid_: Location, spot, reef
 
 **Survey**:
-One dive at a Site, together with every Recording made on it. Divers do not follow the same path from one Survey to the next.
+One dive at a Site and all the Recordings from that dive. Divers usually follow a different path on each Survey.
 _Avoid_: Dive, transect, session
 
 **Recording**:
@@ -19,35 +19,35 @@ One video file from one camera, made during a Survey.
 _Avoid_: Clip, video, footage
 
 **Source Camera**:
-The physical device that made a Recording (a GoPro or an Insta360). Its model and lens mode are not assumed to be known.
+The camera that made a Recording, for example a GoPro or an Insta360. It is possible that the software does not know the model or the lens mode.
 _Avoid_: Device, rig
 
 **Usable Segment**:
-A continuous stretch of a Recording that shows the Site clearly enough to reconstruct, as opposed to open water, bare sand or blur. Chosen automatically unless a person overrides it.
+A continuous part of a Recording that shows the Site clearly. It does not include open water, sand only or blur.
 _Avoid_: Clip, trim, good part
 
 **Virtual View**:
-A flat perspective camera cut out of a 360° Recording, so it can be treated like an ordinary Recording.
+A flat perspective camera that the software cuts from a 360° Recording. Each Virtual View acts as an ordinary Recording.
 _Avoid_: Face, slice, crop
 
 ### Products
 
 **Survey Cloud**:
-A metric point cloud reconstructed from the Recordings of a single Survey.
+A metric point cloud that the software makes from the Recordings of one Survey.
 _Avoid_: Model, mesh, scan
 
 **Site Cloud**:
-A metric point cloud of a Site, made by registering and fusing several Survey Clouds into one shared frame.
+A metric point cloud of one Site. It contains the aligned Survey Clouds of that Site in one frame.
 _Avoid_: Merged cloud, master map
 
 **Metric Scale**:
-The property that one unit in a cloud equals one real-world metre. Every cloud carries an estimate of how far its scale can be trusted.
+The condition where one unit in a cloud is equal to one metre. Each cloud records the source of its scale and the possible error.
 _Avoid_: Real size, scaled
 
 **Scale Reference**:
-An object of known real-world size that happens to be visible in a Recording, such as a buddy diver's scuba cylinder, used to set Metric Scale.
+An object of known size that a Recording shows, for example the scuba cylinder of a buddy diver. The software uses it to set the Metric Scale.
 _Avoid_: Scale bar, marker, target
 
 **Survey Tag**:
-The identifier of the Survey that every point in a Site Cloud keeps, so dives can be filtered or compared after fusion.
+The identifier of the Survey that each point in a Site Cloud keeps. Users can then filter or compare the Surveys.
 _Avoid_: Source ID, layer
