@@ -106,7 +106,8 @@ def cut_virtual_views(
         ";".join(filters),
     ]
     for i, path in enumerate(paths):
-        command += ["-map", f"[out{i}]", "-c:v", "libx264", "-crf", "18", "-an", str(path)]
+        command += ["-map", f"[out{i}]", "-c:v", "libx264", "-preset", "veryfast"]
+        command += ["-crf", "18", "-an", str(path)]
     subprocess.run(command, check=True)
 
     profile_dir = out_dir / "camera_profiles"
