@@ -23,11 +23,11 @@ The physical device that made a Recording (a GoPro or an Insta360). Its model an
 _Avoid_: Device, rig
 
 **Usable Segment**:
-A continuous stretch of a Recording that shows the reef clearly enough to reconstruct. It excludes open water, sand-only stretches, close-ups and blur. Segments are found automatically.
+A continuous stretch of a Recording that shows the Site clearly enough to reconstruct, as opposed to open water, bare sand or blur. Chosen automatically unless a person overrides it.
 _Avoid_: Clip, trim, good part
 
 **Virtual View**:
-A flat perspective camera cut out of an equirectangular 360° Recording (exported `.mp4`), so that 360° footage can be handled like ordinary video.
+A flat perspective camera cut out of a 360° Recording, so it can be treated like an ordinary Recording.
 _Avoid_: Face, slice, crop
 
 ### Products
@@ -45,7 +45,7 @@ The property that one unit in a cloud equals one real-world metre. Every cloud c
 _Avoid_: Real size, scaled
 
 **Scale Reference**:
-An object of known real-world size that happens to be visible in a Recording (e.g. a scuba cylinder) and is used to set Metric Scale. Nothing is placed on the reef on purpose.
+An object of known real-world size that happens to be visible in a Recording, such as a buddy diver's scuba cylinder, used to set Metric Scale.
 _Avoid_: Scale bar, marker, target
 
 **Survey Tag**:
