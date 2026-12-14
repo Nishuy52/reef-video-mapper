@@ -1,0 +1,62 @@
+"""Make a Survey Cloud from the Recordings of one Survey with DeepReefMap."""
+
+import subprocess
+from collections.abc import Callable, Sequence
+from pathlib import Path
+
+from reefmap.las import ply_to_las
+
+# LingBot-Map has an Apache-2.0 licence and it operates on long Recordings.
+DEFAULT_MAPPING = "lingbot_map"
+
+Runner = Callable[..., object]
+
+
+def reconstruct_command(
+    recordings: Sequence[Path],
+    camera_profile: str,
+    out_dir: Path,
+    mapping: str = DEFAULT_MAPPING,
+    begin: float | None = None,
+    end: float | None = None,
+) -> list[str]:
+    """Give the DeepReefMap command that reconstructs the Recordings."""
+    command = [
+        "deepreefmap",
+        "reconstruct",
+        "--videos",
+        ",".join(str(recording) for recording in recordings),
+        "--camera-profile",
+        camera_profile,
+        "--mapping",
+        mapping,
+        "--out",
+        str(out_dir / "deepreefmap"),
+        "--no-viser",
+    ]
+    if begin is not None:
+        command += ["--begin", str(begin)]
+    if end is not None:
+        command += ["--end", str(end)]
+    return command
+
+
+def make_survey_cloud(
+    recordings: Sequence[Path],
+    camera_profile: str,
+    out_dir: Path,
+    mapping: str = DEFAULT_MAPPING,
+    begin: float | None = None,
+    end: float | None = None,
+    run: Runner = subprocess.run,
+) -> Path:
+    """Reconstruct the Recordings and write the Survey Cloud as a LAS file."""
+    for recording in recordings:
+        if not recording.is_file():
+            raise FileNotFoundError(f"the Recording {recording} does not exist")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    command = reconstruct_command(recordings, camera_profile, out_dir, mapping, begin, end)
+    run(command, check=True)
+    las_path = out_dir / "survey_cloud.las"
+    ply_to_las(out_dir / "deepreefmap" / "semantic_reference_cloud.ply", las_path)
+    return las_path
