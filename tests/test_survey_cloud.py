@@ -79,3 +79,16 @@ def test_make_survey_cloud_refuses_a_recording_that_does_not_exist(tmp_path):
 def test_reconstruct_command_refuses_a_recording_path_with_a_comma(tmp_path):
     with pytest.raises(ValueError, match="comma"):
         reconstruct_command([Path("site,A/a.MP4")], camera_profile="p", out_dir=tmp_path)
+
+
+def test_make_survey_cloud_tells_you_if_deepreefmap_wrote_no_cloud(tmp_path):
+    recording = tmp_path / "a.MP4"
+    recording.write_bytes(b"")
+
+    with pytest.raises(FileNotFoundError, match="DeepReefMap did not write"):
+        make_survey_cloud(
+            [recording],
+            camera_profile="p",
+            out_dir=tmp_path / "out",
+            run=lambda command, check: None,
+        )

@@ -53,13 +53,16 @@ def make_survey_cloud(
     end: float | None = None,
     run: Runner = subprocess.run,
 ) -> Path:
-    """Reconstruct the Recordings and write the Survey Cloud as a LAS file."""
+    """Reconstruct the Recordings. Write the Survey Cloud as a LAS file."""
     for recording in recordings:
         if not recording.is_file():
             raise FileNotFoundError(f"the Recording {recording} does not exist")
     out_dir.mkdir(parents=True, exist_ok=True)
     command = reconstruct_command(recordings, camera_profile, out_dir, mapping, begin, end)
     run(command, check=True)
+    ply_path = out_dir / "deepreefmap" / "semantic_reference_cloud.ply"
+    if not ply_path.is_file():
+        raise FileNotFoundError(f"DeepReefMap did not write {ply_path}")
     las_path = out_dir / "survey_cloud.las"
-    ply_to_las(out_dir / "deepreefmap" / "semantic_reference_cloud.ply", las_path)
+    ply_to_las(ply_path, las_path)
     return las_path
