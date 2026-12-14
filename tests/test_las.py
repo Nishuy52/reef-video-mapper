@@ -66,3 +66,32 @@ def test_ply_to_las_refuses_a_label_above_the_last_class_code(tmp_path):
 
     with pytest.raises(ValueError, match="label"):
         ply_to_las(tmp_path / "cloud.ply", tmp_path / "cloud.las")
+
+
+def _write_positions(path, xs):
+    count = len(xs)
+    write_binary_ply(
+        path,
+        {
+            "x": np.array(xs, dtype=np.float32),
+            "y": np.zeros(count, dtype=np.float32),
+            "z": np.zeros(count, dtype=np.float32),
+            "red": np.zeros(count, dtype=np.uint8),
+            "green": np.zeros(count, dtype=np.uint8),
+            "blue": np.zeros(count, dtype=np.uint8),
+        },
+    )
+
+
+def test_ply_to_las_refuses_a_position_that_is_not_a_number(tmp_path):
+    _write_positions(tmp_path / "cloud.ply", [0.0, float("nan")])
+
+    with pytest.raises(ValueError, match="not finite"):
+        ply_to_las(tmp_path / "cloud.ply", tmp_path / "cloud.las")
+
+
+def test_ply_to_las_refuses_a_cloud_that_is_too_wide_for_las(tmp_path):
+    _write_positions(tmp_path / "cloud.ply", [0.0, 300000.0])
+
+    with pytest.raises(ValueError, match="too wide"):
+        ply_to_las(tmp_path / "cloud.ply", tmp_path / "cloud.las")

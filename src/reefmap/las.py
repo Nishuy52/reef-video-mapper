@@ -14,12 +14,15 @@ _LAST_CLASS_CODE = 255
 
 # The LAS file keeps each position as an integer number of 0.1 mm.
 _SCALE = 0.0001
+# A LAS position is a signed 32-bit integer.
+_MAX_STEPS = 2**31 - 1
 
 
 def ply_to_las(ply_path: Path, las_path: Path) -> None:
     """Write the points of a DeepReefMap PLY file to a LAS 1.4 file."""
     vertices = read_ply(ply_path)
     xyz = np.column_stack([vertices["x"], vertices["y"], vertices["z"]]).astype(np.float64)
+    _check_positions(xyz)
 
     header = laspy.LasHeader(point_format=7, version="1.4")
     header.scales = np.array([_SCALE, _SCALE, _SCALE])
@@ -34,6 +37,15 @@ def ply_to_las(ply_path: Path, las_path: Path) -> None:
     if "label" in vertices.dtype.names:
         las.classification = _class_codes(vertices["label"])
     las.write(las_path)
+
+
+def _check_positions(xyz: np.ndarray) -> None:
+    if not np.isfinite(xyz).all():
+        raise ValueError("some positions are not finite numbers")
+    if len(xyz) and (xyz.max(axis=0) - np.floor(xyz.min(axis=0))).max() / _SCALE > _MAX_STEPS:
+        raise ValueError(
+            f"the cloud is too wide for LAS: the maximum is {_MAX_STEPS * _SCALE:.0f} units"
+        )
 
 
 def _class_codes(labels: np.ndarray) -> np.ndarray:
