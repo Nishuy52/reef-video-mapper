@@ -5,5 +5,5 @@ All heavy calculations operate as Slurm jobs on the NUS SoC Compute Cluster (`xl
 ## Consequences
 
 - A job in the `gpu` partition can operate for a maximum of 3 hours. For this reason, each stage must continue from the files that it wrote before it stopped.
-- The `gpu-long` partition permits 3 days, but it uses more fairshare.
-- The login node permits a maximum of 64 processes for each user. Do installations and heavy work in `srun` or `sbatch` only.
+- A job in the `gpu-long` partition can operate for a maximum of 3 days, but it uses more fairshare.
+- On the login node, each user can operate a maximum of 64 processes. Do installations and heavy work in `srun` or `sbatch` only.
