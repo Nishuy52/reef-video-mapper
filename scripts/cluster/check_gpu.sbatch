@@ -23,7 +23,7 @@ nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv
 uv run --no-sync python - <<'PY'
 import torch
 
-assert torch.cuda.is_available(), "torch cannot find a CUDA GPU"
+assert torch.cuda.is_available(), "torch does not find a CUDA GPU"
 print("torch", torch.__version__, "CUDA", torch.version.cuda)
 print("GPU", torch.cuda.get_device_name(0))
 x = torch.ones(1024, 1024, device="cuda")
