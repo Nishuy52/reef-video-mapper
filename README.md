@@ -28,7 +28,7 @@ A command on a laptop will send the Recordings to the cluster. It will start the
 
 1. Install [uv](https://docs.astral.sh/uv/).
 2. To install the tools for the lint and the tests, do `uv sync`.
-3. To install the reconstruction stages, do `uv sync --extra map`. This step needs an NVIDIA GPU with CUDA 12.6.
+3. To install the reconstruction stages, do `uv sync --extra map`. These stages operate only on an NVIDIA GPU with CUDA 12.6.
 
 ## Publication
 

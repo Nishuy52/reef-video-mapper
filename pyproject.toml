@@ -8,7 +8,7 @@ requires-python = ">=3.10,<3.13"
 dependencies = []
 
 [project.optional-dependencies]
-# The map extra installs the reconstruction stages. It needs an NVIDIA GPU with CUDA 12.6.
+# The map extra installs the reconstruction stages. They operate only on an NVIDIA GPU with CUDA 12.6.
 # The torch versions are the same as the cu126 versions that DeepReefMap tests.
 map = [
     "deepreefmap[gopro,lingbot_map]",
