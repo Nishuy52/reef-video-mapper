@@ -1,6 +1,7 @@
 """Scores that tell if a frame of a Recording shows the Site clearly."""
 
 from dataclasses import dataclass
+from enum import Enum
 
 import numpy as np
 
@@ -9,6 +10,15 @@ _WORK_WIDTH = 320
 # The texture uses a frame that is this many times smaller again. At this scale,
 # small particles in the water become a mean value, but reef structure stays.
 _COARSE_FACTOR = 8
+
+
+class FrameLabel(str, Enum):
+    """What a frame shows."""
+
+    USABLE = "usable"
+    OPEN_WATER = "open_water"
+    SAND = "sand"
+    BLUR = "blur"
 
 
 @dataclass(frozen=True)
@@ -54,17 +64,17 @@ def score_frame(frame: np.ndarray) -> FrameScore:
     return FrameScore(float(texture), float(sharpness), float(sand.mean()))
 
 
-def classify_frame(score: FrameScore, thresholds: Thresholds | None = None) -> str:
-    """Give "usable", "open_water", "sand" or "blur" for the scores of a frame."""
+def classify_frame(score: FrameScore, thresholds: Thresholds | None = None) -> FrameLabel:
+    """Give the label for the scores of a frame."""
     limits = thresholds or Thresholds()
     # Sand is bright, grey and flat. Bleached coral is bright and grey, but it has structure.
     if score.sand_fraction > limits.max_sand_fraction and score.texture < limits.max_sand_texture:
-        return "sand"
+        return FrameLabel.SAND
     if score.texture < limits.min_texture:
-        return "open_water"
+        return FrameLabel.OPEN_WATER
     if score.sharpness < limits.min_sharpness:
-        return "blur"
-    return "usable"
+        return FrameLabel.BLUR
+    return FrameLabel.USABLE
 
 
 def _mean_gradient(gray: np.ndarray) -> float:

@@ -7,7 +7,7 @@ from pathlib import Path
 import imageio_ffmpeg
 import numpy as np
 
-from reefmap.frames import FrameScore, Thresholds, classify_frame, score_frame
+from reefmap.frames import FrameLabel, FrameScore, Thresholds, classify_frame, score_frame
 from reefmap.segments import usable_segments
 
 # ffmpeg makes the sampled frames this wide. The height keeps the aspect ratio.
@@ -19,7 +19,7 @@ class SampledFrame:
     """The scores and the label of one sampled frame."""
 
     time: float
-    label: str
+    label: FrameLabel
     score: FrameScore
 
 
@@ -61,7 +61,7 @@ def write_segments_json(result: RecordingSegments, path: Path) -> None:
         "sample_fps": result.sample_fps,
         "segments": [{"begin": begin, "end": end} for begin, end in result.segments],
         "frames": [
-            {"time": frame.time, "label": frame.label, **asdict(frame.score)}
+            {"time": frame.time, "label": frame.label.value, **asdict(frame.score)}
             for frame in result.frames
         ],
     }

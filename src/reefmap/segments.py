@@ -4,9 +4,11 @@ from collections.abc import Sequence
 
 import numpy as np
 
+from reefmap.frames import FrameLabel
+
 
 def usable_segments(
-    times: Sequence[float], labels: Sequence[str], min_length: float, max_gap: float
+    times: Sequence[float], labels: Sequence[FrameLabel], min_length: float, max_gap: float
 ) -> list[tuple[float, float]]:
     """Give the (begin, end) times in seconds of each Usable Segment.
 
@@ -19,7 +21,7 @@ def usable_segments(
     step = float(np.median(np.diff(times))) if len(times) > 1 else 0.0
     parts: list[tuple[float, float]] = []
     for time, label in zip(times, labels, strict=True):
-        if label != "usable":
+        if label != FrameLabel.USABLE:
             continue
         end = time + step
         if parts and time - parts[-1][1] <= max_gap:
