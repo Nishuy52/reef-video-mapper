@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+
+# Do not commit Recordings, clouds or run directories
+data/
+runs/
+*.mp4
+*.MP4
+*.insv
+*.las
+*.laz
+*.ply
+*.npz
+
+# Local tooling
+.env
+.idea/
+.vscode/
