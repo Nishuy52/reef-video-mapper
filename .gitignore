@@ -8,7 +8,7 @@ build/
 .pytest_cache/
 .ruff_cache/
 
-# Data and outputs never go in git (footage, clouds, run directories)
+# Do not commit Recordings, clouds or run directories
 data/
 runs/
 *.mp4
