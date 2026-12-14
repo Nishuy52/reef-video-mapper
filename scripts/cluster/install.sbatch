@@ -1,7 +1,7 @@
 #!/bin/bash
 # Install the reefmap environment on the NUS SoC Compute Cluster.
 # This job uses only CPUs, because an installation does not use a GPU.
-# Submit it from the repository root on the cluster:
+# Submit it from the repository on the cluster:
 #   sbatch scripts/cluster/install.sbatch
 #SBATCH -J reefmap-install
 #SBATCH -p normal
@@ -11,6 +11,9 @@
 #SBATCH -o reefmap-install-%j.out
 
 set -euo pipefail
+
+# Go to the repository. Set REEFMAP_ROOT if the repository is not in ~/reef-video-mapper.
+cd "${REEFMAP_ROOT:-$HOME/reef-video-mapper}"
 
 # Home is on NFS. Copy the packages, because NFS does not support hard links well.
 export UV_LINK_MODE=copy
