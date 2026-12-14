@@ -1,6 +1,6 @@
 # Set the Metric Scale from scuba cylinders in the Recordings
 
-The Recordings come from recreational dives, so they do not show scale bars. The diver with the camera has no dive computer. Thus each Survey Cloud gets its Metric Scale from the scuba cylinders of buddy divers that its Recordings show.
+The Recordings come from recreational dives, so they do not show scale bars. The diver with the camera has no dive computer. For this reason, each Survey Cloud receives its Metric Scale from the scuba cylinders of buddy divers that its Recordings show.
 
 ## Consequences
 
