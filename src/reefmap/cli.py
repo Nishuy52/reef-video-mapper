@@ -36,8 +36,8 @@ def main(argv: Sequence[str] | None = None) -> None:
     survey_cloud.add_argument(
         "--mapping", default=DEFAULT_MAPPING, help="the DeepReefMap mapping backend"
     )
-    survey_cloud.add_argument("--begin", type=float, help="the start time in seconds")
-    survey_cloud.add_argument("--end", type=float, help="the stop time in seconds")
+    survey_cloud.add_argument("--begin", type=float, help="the begin time in seconds")
+    survey_cloud.add_argument("--end", type=float, help="the end time in seconds")
 
     args = parser.parse_args(argv)
     if args.subcommand == "export-las":
