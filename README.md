@@ -1,24 +1,37 @@
 # reef-video-mapper
 
-Turn underwater video from recreational dives (GoPro, Insta360) into metric 3D point clouds of coral reefs: clouds people can explore in a browser and robots can navigate with.
+This software changes underwater video from recreational dives into 3D point clouds of coral reefs. The point clouds have a metric scale. People can examine them in a web browser. Robots can use them to navigate.
 
-> **Status:** early development. Nothing runs end to end yet.
+> **Status:** This project is new. The full sequence does not operate yet.
 
-## What it will do
+## Function
 
-1. Take the **Recordings** from a **Survey** (one dive), from any GoPro or Insta360 (360° footage as exported equirectangular `.mp4`).
-2. Automatically keep only the **Usable Segments**: reef in view, sharp, not open water.
-3. Reconstruct a **Survey Cloud** using a fork of [DeepReefMap](https://github.com/eceo-epfl/deepreefmap).
-4. Give it **Metric Scale** from scuba cylinders that appear in the footage, falling back to a learned depth estimate.
-5. Align Survey Clouds from repeat dives into a **Site Cloud**, with every point keeping its **Survey Tag**.
-6. Export LAS/LAZ (raw point cloud with colour and coral-type labels) and publish to a Potree web viewer.
+The software does these steps:
 
-Terms in **bold** are defined in [CONTEXT.md](CONTEXT.md). Design decisions are recorded in [docs/adr/](docs/adr/).
+1. It reads the Recordings from one Survey. The Recordings can come from a GoPro or an Insta360 camera. For 360° Recordings, it uses the equirectangular `.mp4` file that Insta360 Studio exports.
+2. It finds the Usable Segments automatically. A person can change these segments manually.
+3. It makes a Survey Cloud with a fork of [DeepReefMap](https://github.com/eceo-epfl/deepreefmap).
+4. It sets the Metric Scale from the scuba cylinders that the Recordings show. If the Recordings show no cylinder, it uses a depth model and marks the scale as low confidence.
+5. It aligns the Survey Clouds from a Site into one Site Cloud. Each point keeps its Survey Tag.
+6. It writes each cloud as a LAS or LAZ file, as a LiDAR scanner does. Each point has a color and a coral class in the LAS `classification` field.
+7. It sends the clouds to a Potree web viewer.
 
-## Where it runs
+The terms in **CONTEXT.md** have one meaning only. Refer to [CONTEXT.md](CONTEXT.md) for these terms. Refer to [docs/adr/](docs/adr/) for the design decisions.
 
-Heavy processing runs as Slurm jobs on the NUS SoC Compute Cluster, in plain `uv` environments: no containers (see [ADR 0002](docs/adr/0002-bare-venvs-on-soc-cluster.md)).
+## Location of the work
+
+The NUS SoC Compute Cluster does the calculations. Each stage operates as a Slurm job in a `uv` Python environment. The cluster does not let users operate containers. Refer to [ADR 0002](docs/adr/0002-bare-venvs-on-soc-cluster.md).
+
+A command on a laptop will send the Recordings to the cluster. It will start the Slurm job with `ssh`. Then it will copy the results back to the laptop.
+
+## Publication
+
+The project puts the Potree viewer and a small sample cloud on GitHub Pages. It puts the full clouds on Hugging Face Datasets.
+
+## Writing standard
+
+All text in this repository obeys ASD-STE100 Simplified Technical English. Refer to [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licence
 
-Apache-2.0. Some optional model weights used by the reconstruction backends carry their own non-commercial research licences; this project is non-commercial.
+This project uses the Apache-2.0 licence. This project is not commercial. Some optional model weights have licences that permit only non-commercial research.
