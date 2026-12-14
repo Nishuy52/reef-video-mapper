@@ -34,4 +34,4 @@ All text in this repository obeys ASD-STE100 Simplified Technical English. Refer
 
 ## Licence
 
-This project uses the Apache-2.0 licence. This project is not commercial. Some optional model weights have licences that permit only non-commercial research.
+This project uses the Apache-2.0 licence. This project is not commercial. The licences of some optional model weights let you use them only for non-commercial research.
