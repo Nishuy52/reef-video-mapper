@@ -1,4 +1,4 @@
-# Do the lint and the tests for each push to main and for each pull request.
+# The check workflow does the lint and the tests for each push to main and for each pull request.
 name: check
 
 on:
