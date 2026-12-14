@@ -11,6 +11,11 @@ import imageio_ffmpeg
 
 # The name of the DeepReefMap camera profile for all Virtual Views of one cut.
 PROFILE_NAME = "virtual_view"
+# DeepReefMap changes each frame to 1376 x 768 pixels. A Virtual View of the same
+# size does not change shape, so the camera profile stays correct.
+DEFAULT_WIDTH = 1376
+DEFAULT_HEIGHT = 768
+DEFAULT_H_FOV = 90.0
 
 
 @dataclass(frozen=True)
@@ -74,9 +79,9 @@ def cut_virtual_views(
     recording: Path,
     out_dir: Path,
     views: Sequence[ViewDirection] = DEFAULT_VIEWS,
-    h_fov: float = 90.0,
-    width: int = 1280,
-    height: int = 960,
+    h_fov: float = DEFAULT_H_FOV,
+    width: int = DEFAULT_WIDTH,
+    height: int = DEFAULT_HEIGHT,
 ) -> list[Path]:
     """Write one Recording for each Virtual View, and the camera profile for them.
 

@@ -99,4 +99,4 @@ DeepReefMap cannot read a 360° Recording. Cut it into Virtual Views first.
    sbatch ~/reef-video-mapper/scripts/cluster/survey_cloud.sbatch ~/reef-runs/<survey>-yaw000 virtual_view VID_360_yaw000_pitch-30.mp4
    ```
 
-The default views look to the front, the left, the right and the back at 30° down, and straight down. Each view is 1280 × 960 pixels with a horizontal field of view of 90°.
+The default views look to the front, the left, the right and the back at 30° down, and straight down. Each Virtual View is 1376 × 768 pixels with a horizontal field of view of 90°. This is the size that DeepReefMap uses, so DeepReefMap does not change the shape of the frames.

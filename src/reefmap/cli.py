@@ -8,7 +8,12 @@ from reefmap import __version__
 from reefmap.las import ply_to_las
 from reefmap.recording_segments import find_usable_segments, write_segments_json
 from reefmap.survey_cloud import DEFAULT_MAPPING, make_survey_cloud
-from reefmap.virtual_views import cut_virtual_views
+from reefmap.virtual_views import (
+    DEFAULT_H_FOV,
+    DEFAULT_HEIGHT,
+    DEFAULT_WIDTH,
+    cut_virtual_views,
+)
 
 
 def main(argv: Sequence[str] | None = None) -> None:
@@ -61,10 +66,10 @@ def main(argv: Sequence[str] | None = None) -> None:
     )
     views.add_argument("recording", type=Path, help="the equirectangular .mp4 Recording")
     views.add_argument("--out", type=Path, required=True, help="the output directory")
-    views.add_argument("--width", type=int, default=1280, help="the width of each view")
-    views.add_argument("--height", type=int, default=960, help="the height of each view")
+    views.add_argument("--width", type=int, default=DEFAULT_WIDTH, help="the width of each view")
+    views.add_argument("--height", type=int, default=DEFAULT_HEIGHT, help="the height of each view")
     views.add_argument(
-        "--h-fov", type=float, default=90.0, help="the horizontal field of view in degrees"
+        "--h-fov", type=float, default=DEFAULT_H_FOV, help="the horizontal field of view in degrees"
     )
 
     args = parser.parse_args(argv)
