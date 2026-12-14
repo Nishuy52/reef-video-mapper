@@ -1,8 +1,13 @@
-# Fork DeepReefMap as the reconstruction core
+# Use a fork of DeepReefMap to make the point clouds
 
-Recordings are turned into point clouds by a fork of DeepReefMap (eceo-epfl/deepreefmap, Apache-2.0), not by classic photogrammetry such as OpenDroneMap/WebODM. DeepReefMap takes video directly, works with learned depth and pose (which holds up better than feature matching in murky, low-texture water) and labels reef classes. Upstream changes are pulled from an `upstream` remote; we keep our own changes small and in separate commits so they can be rebased.
+We use a fork of DeepReefMap (eceo-epfl/deepreefmap, Apache-2.0) to change Recordings into point clouds. DeepReefMap reads video directly and finds depth and camera position with learned models. These models work better than feature matches in turbid water with little texture.
 
 ## Considered Options
 
-- **OpenDroneMap / WebODM**: built for aerial still images; WebODM needs Docker; struggles with the blur, turbidity and repeated textures of underwater video.
-- **COLMAP/GLOMAP + OpenMVS**: may come back later as a geometry-only baseline to check accuracy, not as the main path.
+- **OpenDroneMap and WebODM**: These tools are for still images from aircraft. WebODM must have Docker. They do not work well with blur, turbid water and repeated textures.
+- **COLMAP and OpenMVS**: We can add them later as a baseline to measure the accuracy. They are not the main path.
+
+## Consequences
+
+- We pull changes from the original project through an `upstream` remote.
+- We keep our changes small and in separate commits. This makes a rebase easy.
