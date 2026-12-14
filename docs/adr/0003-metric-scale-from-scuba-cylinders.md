@@ -1,9 +1,16 @@
-# Metric Scale from scuba cylinders seen in the footage
+# Set the Metric Scale from scuba cylinders in the Recordings
 
-Footage comes from recreational dives: nothing is placed on the reef, the camera operator wears no dive computer, and no shared scale source exists across dives. Each Survey Cloud therefore takes its Metric Scale from buddy divers' scuba cylinders that happen to appear in its Recordings. Cylinder diameter is roughly standard (about 171–204 mm), and many sightings are averaged. If no cylinder is ever seen, the cloud falls back to a learned depth model's metric estimate and is labelled low-confidence. When Survey Clouds are aligned into a Site Cloud, a well-scaled Survey may pass its scale to a poorly-scaled one. Every cloud records where its scale came from and its expected error.
+The Recordings come from recreational dives, so they do not show scale bars. The diver with the camera has no dive computer. Thus each Survey Cloud gets its Metric Scale from the scuba cylinders of buddy divers that its Recordings show.
+
+## Consequences
+
+- The diameter of a scuba cylinder is approximately 171 mm to 204 mm. The software calculates the mean of many measurements.
+- If the Recordings show no cylinder, the software uses a depth model. It marks the scale as low confidence.
+- In a Site Cloud, a Survey with a good scale can give its scale to a Survey with a bad scale.
+- Each cloud records the source of its scale and the possible error.
 
 ## Considered Options
 
-- **Scale bars / ArUco targets**: most accurate, but impossible with existing recreational footage.
-- **Dive-computer depth logs**: the person recording doesn't wear one.
-- **Fins, masks, body length**: too variable or too small; may be added later if cylinders turn out to be too rare.
+- **Scale bars or ArUco markers**: These are the most accurate, but recreational Recordings do not show them.
+- **Depth data from a dive computer**: The diver with the camera does not wear one.
+- **Fins, masks or the length of a body**: Their sizes change too much. We can add them later if cylinders are not frequent.
