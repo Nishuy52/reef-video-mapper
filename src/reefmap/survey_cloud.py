@@ -21,6 +21,9 @@ def reconstruct_command(
     end: float | None = None,
 ) -> list[str]:
     """Give the DeepReefMap command that reconstructs the Recordings."""
+    for recording in recordings:
+        if "," in str(recording):
+            raise ValueError(f"the path {recording} has a comma, which DeepReefMap does not accept")
     command = [
         "deepreefmap",
         "reconstruct",

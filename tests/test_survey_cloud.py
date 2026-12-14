@@ -74,3 +74,8 @@ def test_make_survey_cloud_refuses_a_recording_that_does_not_exist(tmp_path):
             out_dir=tmp_path / "out",
             run=lambda command, check: None,
         )
+
+
+def test_reconstruct_command_refuses_a_recording_path_with_a_comma(tmp_path):
+    with pytest.raises(ValueError, match="comma"):
+        reconstruct_command([Path("site,A/a.MP4")], camera_profile="p", out_dir=tmp_path)
