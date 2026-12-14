@@ -50,4 +50,7 @@ def read_ply(path: Path) -> np.ndarray:
                 fields.append((words[2], "<" + _NUMPY_TYPES[words[1]]))
             elif words[0] == "end_header":
                 break
-        return np.fromfile(file, dtype=np.dtype(fields), count=count)
+        vertices = np.fromfile(file, dtype=np.dtype(fields), count=count)
+    if len(vertices) != count:
+        raise ValueError(f"{path} has only {len(vertices)} of {count} vertices")
+    return vertices

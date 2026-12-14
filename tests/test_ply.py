@@ -80,3 +80,12 @@ def test_read_ply_refuses_a_list_property(tmp_path):
 
     with pytest.raises(ValueError, match="list"):
         read_ply(path)
+
+
+def test_read_ply_refuses_a_file_with_too_few_vertices(tmp_path):
+    path = tmp_path / "short.ply"
+    write_binary_ply(path, {"x": np.array([1.0, 2.0], dtype=np.float32)})
+    path.write_bytes(path.read_bytes()[:-4])
+
+    with pytest.raises(ValueError, match="1 of 2"):
+        read_ply(path)
