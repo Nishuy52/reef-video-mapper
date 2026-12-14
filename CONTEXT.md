@@ -23,7 +23,7 @@ The camera that made a Recording, for example a GoPro or an Insta360. It is poss
 _Avoid_: Device, rig
 
 **Usable Segment**:
-A continuous part of a Recording that shows the Site clearly. It does not include open water, sand only or blur.
+A continuous part of a Recording that shows the Site clearly, without long parts of open water, sand only or blur. A short gap can stay in it, so that the reconstruction stays continuous.
 _Avoid_: Clip, trim, good part
 
 **Virtual View**:
