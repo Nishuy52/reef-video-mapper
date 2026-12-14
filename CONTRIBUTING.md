@@ -1,12 +1,12 @@
 # Contributing
 
-## Writing standard
+## Text rules
 
 All text in this repository must obey ASD-STE100 Simplified Technical English. This includes documents, code comments, commit messages and pull request text.
 
 Obey these rules:
 
-1. Use only approved words with their approved meanings. Technical names (for example, "point cloud" and "Slurm") and the terms in [CONTEXT.md](CONTEXT.md) are permitted.
+1. Use only approved words with their approved meanings. You can also use technical names, for example "point cloud" and "Slurm". You can use the terms in [CONTEXT.md](CONTEXT.md).
 2. Use one word for one meaning. Use the same term for the same item each time.
 3. Write procedural sentences with a maximum of 20 words.
 4. Write descriptive sentences with a maximum of 25 words.
