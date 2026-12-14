@@ -13,5 +13,5 @@ def main(argv: Sequence[str] | None = None) -> None:
     )
     parser.add_argument("--version", action="version", version=f"reefmap {__version__}")
     parser.parse_args(argv)
-    # No subcommand exists yet. Show the usage and stop with an error.
+    # No subcommand exists yet. Show the usage. Stop with an error.
     parser.error("give a subcommand")
