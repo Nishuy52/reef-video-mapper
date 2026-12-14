@@ -24,6 +24,12 @@ The NUS SoC Compute Cluster does the calculations. Each stage operates as a Slur
 
 A command on a laptop will send the Recordings to the cluster. It will start the Slurm job with `ssh`. Then it will copy the results to the laptop.
 
+## Installation
+
+1. Install [uv](https://docs.astral.sh/uv/).
+2. To install the tools for the lint and the tests, do `uv sync`.
+3. To install the reconstruction stages, do `uv sync --extra map`. This step needs an NVIDIA GPU with CUDA 12.6.
+
 ## Publication
 
 The project puts the Potree viewer and a small sample cloud on GitHub Pages. It puts the full clouds on Hugging Face Datasets.
