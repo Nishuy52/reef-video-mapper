@@ -1,7 +1,9 @@
 #!/bin/bash
 # Make a Survey Cloud on the NUS SoC Compute Cluster.
-# Submit it from the repository on the cluster:
-#   sbatch scripts/cluster/survey_cloud.sbatch <out_dir> <camera_profile> <recording>...
+# Submit it from any directory on the cluster:
+#   sbatch ~/reef-video-mapper/scripts/cluster/survey_cloud.sbatch <out_dir> <camera_profile> <recording>...
+# Relative paths are relative to the directory where you submit the job.
+# You can add options after the Recordings, for example --begin 60 --end 900.
 # To use a GPU with more memory, add an option to sbatch, for example --gpus=a100-40:1.
 # The nodes xgpe0, xgpe2 and xgpe6 have GPU faults, so this job does not use them.
 #SBATCH -J reefmap-survey-cloud
@@ -23,10 +25,11 @@ out_dir="$1"
 camera_profile="$2"
 shift 2
 
-# Go to the repository. Set REEFMAP_ROOT if the repository is not in ~/reef-video-mapper.
-cd "${REEFMAP_ROOT:-$HOME/reef-video-mapper}"
+# Use the environment of the repository, but stay in the submit directory.
+# Set REEFMAP_ROOT if the repository is not in ~/reef-video-mapper.
+project="${REEFMAP_ROOT:-$HOME/reef-video-mapper}"
 export PATH="$HOME/.local/bin:$PATH"
 
 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
-uv run --no-sync reefmap survey-cloud "$@" --camera-profile "$camera_profile" --out "$out_dir"
+uv run --project "$project" --no-sync reefmap survey-cloud "$@" --camera-profile "$camera_profile" --out "$out_dir"
 echo "reefmap survey cloud: OK"
