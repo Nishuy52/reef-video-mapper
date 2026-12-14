@@ -1,0 +1,44 @@
+# Cluster installation
+
+This procedure installs the reefmap environment on the NUS SoC Compute Cluster. Refer to [ADR 0002](adr/0002-bare-venvs-on-soc-cluster.md) for the reasons.
+
+## Before you start
+
+- You must have an SoC UNIX account with the SoC Compute Cluster service.
+- Off campus, you must connect to the SoC VPN.
+- Do all heavy work in a Slurm job. On the login node, each user can operate a maximum of 64 processes.
+
+## Procedure
+
+1. Connect to the login node:
+
+   ```bash
+   ssh xlogin
+   ```
+
+2. Clone the repository with HTTPS. The cluster blocks SSH on port 22 to GitHub.
+
+   ```bash
+   git clone https://github.com/Nishuy52/reef-video-mapper.git ~/reef-video-mapper
+   cd ~/reef-video-mapper
+   ```
+
+3. Submit the install job. This job uses only CPUs.
+
+   ```bash
+   sbatch scripts/cluster/install.sbatch
+   ```
+
+4. Wait until the job stops. Examine the last line of `reefmap-install-<job>.out`. It must show `reefmap install: OK`.
+5. Submit the GPU check job:
+
+   ```bash
+   sbatch scripts/cluster/check_gpu.sbatch
+   ```
+
+6. Examine the last line of `reefmap-check-gpu-<job>.out`. It must show `reefmap GPU check: OK`.
+
+## Update
+
+1. Do `git pull` in `~/reef-video-mapper`.
+2. Do steps 3 to 6 of the procedure again.
