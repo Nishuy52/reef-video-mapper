@@ -5,7 +5,7 @@
 #   sbatch scripts/cluster/install.sbatch
 #SBATCH -J reefmap-install
 #SBATCH -p normal
-#SBATCH -t 1:00:00
+#SBATCH -t 2:00:00
 #SBATCH -c 8
 #SBATCH --mem=16G
 #SBATCH -o reefmap-install-%j.out
