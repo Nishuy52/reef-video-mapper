@@ -1,7 +1,16 @@
 """Cut flat Virtual Views from an equirectangular 360° Recording."""
 
+import json
 import math
+import subprocess
+from collections.abc import Sequence
 from dataclasses import dataclass
+from pathlib import Path
+
+import imageio_ffmpeg
+
+# The name of the DeepReefMap camera profile for all Virtual Views of one cut.
+PROFILE_NAME = "virtual_view"
 
 
 @dataclass(frozen=True)
@@ -57,3 +66,44 @@ def pinhole_profile(name: str, h_fov: float, width: int, height: int) -> dict:
             "K": [[focal, 0.0, cx], [0.0, focal, cy], [0.0, 0.0, 1.0]],
         },
     }
+
+
+def cut_virtual_views(
+    recording: Path,
+    out_dir: Path,
+    views: Sequence[ViewDirection] = DEFAULT_VIEWS,
+    h_fov: float = 90.0,
+    width: int = 1280,
+    height: int = 960,
+) -> list[Path]:
+    """Write one Recording for each Virtual View, and the camera profile for them.
+
+    ffmpeg reads the 360° Recording one time and writes all the views.
+    DeepReefMap reads the profile from camera_profiles/ in its work directory,
+    so do the Survey Cloud stage from out_dir.
+    """
+    out_dir.mkdir(parents=True, exist_ok=True)
+    paths = [out_dir / f"{recording.stem}_{view.name}.mp4" for view in views]
+    split = f"[0:v]split={len(views)}" + "".join(f"[in{i}]" for i in range(len(views)))
+    filters = [split] + [
+        f"[in{i}]{v360_filter(view, h_fov, width, height)}[out{i}]" for i, view in enumerate(views)
+    ]
+    command = [
+        imageio_ffmpeg.get_ffmpeg_exe(),
+        "-loglevel",
+        "error",
+        "-y",
+        "-i",
+        str(recording),
+        "-filter_complex",
+        ";".join(filters),
+    ]
+    for i, path in enumerate(paths):
+        command += ["-map", f"[out{i}]", "-c:v", "libx264", "-crf", "18", "-an", str(path)]
+    subprocess.run(command, check=True)
+
+    profile_dir = out_dir / "camera_profiles"
+    profile_dir.mkdir(exist_ok=True)
+    profile = pinhole_profile(PROFILE_NAME, h_fov, width, height)
+    (profile_dir / f"{PROFILE_NAME}.json").write_text(json.dumps(profile, indent=2) + "\n")
+    return paths
