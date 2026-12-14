@@ -5,7 +5,7 @@ import numpy as np
 import pytest
 from ply_files import write_binary_ply
 
-from reefmap.las import FIRST_CLASS_CODE, ply_to_las
+from reefmap.las import ply_to_las
 
 
 def _write_cloud(path, labels=None):
@@ -50,7 +50,6 @@ def test_ply_to_las_puts_the_coral_labels_in_the_user_class_codes(tmp_path):
 
     las = laspy.read(tmp_path / "cloud.las")
     np.testing.assert_array_equal(las.classification, [64, 69, 158])
-    assert FIRST_CLASS_CODE == 64
 
 
 def test_ply_to_las_without_labels_gives_class_code_zero(tmp_path):
