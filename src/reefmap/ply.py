@@ -45,6 +45,8 @@ def read_ply(path: Path) -> np.ndarray:
             elif words[0] == "element":
                 raise ValueError(f"{path} has the element {words[1]}, which is not supported")
             elif words[0] == "property":
+                if words[1] == "list":
+                    raise ValueError(f"{path} has a list property, which is not supported")
                 fields.append((words[2], "<" + _NUMPY_TYPES[words[1]]))
             elif words[0] == "end_header":
                 break

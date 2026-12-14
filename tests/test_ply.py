@@ -63,3 +63,20 @@ def test_read_ply_accepts_the_sized_type_names(tmp_path):
 
     assert vertices["x"][0] == 1.5
     assert vertices["red"][0] == 7
+
+
+def test_read_ply_refuses_a_list_property(tmp_path):
+    path = tmp_path / "list.ply"
+    _write_header_only(
+        path,
+        [
+            "ply",
+            "format binary_little_endian 1.0",
+            "element vertex 0",
+            "property list uchar int vertex_indices",
+            "end_header",
+        ],
+    )
+
+    with pytest.raises(ValueError, match="list"):
+        read_ply(path)
