@@ -1943,6 +1943,7 @@ name = "reef-video-mapper"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "imageio-ffmpeg" },
     { name = "laspy" },
     { name = "numpy", version = "2.2.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.11.*'" },
@@ -1965,6 +1966,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "deepreefmap", extras = ["gopro", "lingbot-map"], marker = "extra == 'map'", git = "https://github.com/Nishuy52/deepreefmap?rev=07cfa6a1bfaaea5597f1c34b5b8c5252fba470fe" },
+    { name = "imageio-ffmpeg", specifier = ">=0.5" },
     { name = "laspy", specifier = ">=2.6" },
     { name = "numpy", specifier = ">=1.26" },
     { name = "torch", marker = "extra == 'map'", specifier = "==2.12.1", index = "https://download.pytorch.org/whl/cu126", conflict = { package = "reef-video-mapper", extra = "map" } },
