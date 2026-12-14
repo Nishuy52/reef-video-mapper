@@ -86,8 +86,8 @@ def cut_virtual_views(
     """Write one Recording for each Virtual View, and the camera profile for them.
 
     ffmpeg reads the 360° Recording one time and writes all the views.
-    DeepReefMap reads the profile from camera_profiles/ in its work directory,
-    so do the Survey Cloud stage from out_dir.
+    DeepReefMap reads the profile from camera_profiles/ in its work directory.
+    For this reason, the Survey Cloud stage must start in out_dir.
     """
     out_dir.mkdir(parents=True, exist_ok=True)
     paths = [out_dir / f"{recording.stem}_{view.name}.mp4" for view in views]

@@ -66,8 +66,12 @@ def main(argv: Sequence[str] | None = None) -> None:
     )
     views.add_argument("recording", type=Path, help="the equirectangular .mp4 Recording")
     views.add_argument("--out", type=Path, required=True, help="the output directory")
-    views.add_argument("--width", type=int, default=DEFAULT_WIDTH, help="the width of each view")
-    views.add_argument("--height", type=int, default=DEFAULT_HEIGHT, help="the height of each view")
+    views.add_argument(
+        "--width", type=int, default=DEFAULT_WIDTH, help="the width of each Virtual View"
+    )
+    views.add_argument(
+        "--height", type=int, default=DEFAULT_HEIGHT, help="the height of each Virtual View"
+    )
     views.add_argument(
         "--h-fov", type=float, default=DEFAULT_H_FOV, help="the horizontal field of view in degrees"
     )
