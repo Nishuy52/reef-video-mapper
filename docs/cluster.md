@@ -59,3 +59,18 @@ This procedure installs the reefmap environment on the NUS SoC Compute Cluster. 
 The job stops after 3 hours. For a long Survey, make more than one Survey Cloud with `--begin` and `--end`.
 
 The units of the Survey Cloud are not metres yet. A later step adds the Metric Scale.
+
+## Find the Usable Segments
+
+This step does not use a GPU. Do it in a CPU job, because on the login node each user can operate only 64 processes.
+
+1. Submit the job:
+
+   ```bash
+   sbatch -p normal -t 1:00:00 -c 4 --mem=8G --wrap "uv run --project ~/reef-video-mapper --no-sync reefmap usable-segments ~/reef-data/<site>/<survey>/GX010001.MP4 --out segments.json"
+   ```
+
+2. Examine `segments.json`. Each item in `segments` has the `begin` and `end` time of a Usable Segment in seconds.
+3. Give these times to the Survey Cloud job with `--begin` and `--end`.
+
+The limits that classify the frames are first estimates. The `frames` list in `segments.json` gives the scores of each sampled frame, so that you can examine the limits.
