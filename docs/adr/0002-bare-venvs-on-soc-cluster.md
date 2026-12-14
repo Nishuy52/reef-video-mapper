@@ -1,8 +1,9 @@
-# Run on the NUS SoC cluster with bare uv venvs, no containers
+# Use uv environments on the NUS SoC cluster, without containers
 
-Heavy processing runs as Slurm jobs on the NUS SoC Compute Cluster (`xlogin`), in plain `uv`-managed Python environments. Docker, Apptainer and Podman are all unusable there: AppArmor blocks user namespaces (checked 25 Jul 2026). The usual advice to "use Apptainer instead of Docker on HPC" does not apply to this cluster, so don't add container recipes in the hope of running them there.
+All heavy calculations operate as Slurm jobs on the NUS SoC Compute Cluster (`xlogin`), in `uv` Python environments. The cluster does not let users operate Docker, Apptainer or Podman, because AppArmor blocks user namespaces. Do not add container files for this cluster.
 
 ## Consequences
 
-- The GPU partition has a 3-hour walltime cap (`gpu-long` allows 3 days but costs more fairshare), so every pipeline stage must be resumable from what it has already written to disk.
-- The login node caps users at 64 processes: installs and heavy work must happen inside `srun`/`sbatch`.
+- A job in the `gpu` partition can operate for a maximum of 3 hours. Thus each stage must continue from the files that it wrote before it stopped.
+- The `gpu-long` partition permits 3 days, but it uses more fairshare.
+- The login node permits a maximum of 64 processes for each user. Do installations and heavy work in `srun` or `sbatch` only.
