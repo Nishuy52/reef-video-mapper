@@ -37,10 +37,10 @@ def test_v360_filter_gives_a_yaw_that_ffmpeg_accepts():
 
 
 def test_pinhole_profile_has_no_distortion_and_the_correct_focal_length():
-    profile = pinhole_profile("insta360_view", h_fov=90.0, width=1280, height=960)
+    profile = pinhole_profile("virtual_view", h_fov=90.0, width=1280, height=960)
 
     k = np.array(profile["rectified_pinhole"]["K"])
-    assert profile["name"] == "insta360_view"
+    assert profile["name"] == "virtual_view"
     assert profile["rectified_pinhole"]["image_size"] == [1280, 960]
     assert k[0, 0] == pytest.approx(640.0)
     assert k[1, 1] == pytest.approx(640.0)
