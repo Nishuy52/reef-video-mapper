@@ -5,7 +5,10 @@ description = "Change underwater video from recreational dives into metric 3D po
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.10,<3.13"
-dependencies = []
+dependencies = [
+    "laspy>=2.6",
+    "numpy>=1.26",
+]
 
 [project.optional-dependencies]
 # The map extra installs the reconstruction stages. They operate only on an NVIDIA GPU with CUDA 12.6.

@@ -967,6 +967,20 @@ wheels = [
 ]
 
 [[package]]
+name = "laspy"
+version = "2.7.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "numpy", version = "2.2.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.11.*'" },
+    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/9c/5d/5a540ac25dcc57fa77691363bb753363b192a3759aefef4b40e1250ddb17/laspy-2.7.0.tar.gz", hash = "sha256:f56feb5445e75d6ff12ee814aab6a35339290e75264ff277c6bf553f3025a3f5", size = 1929624, upload-time = "2026-01-14T22:18:42.856Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ed/fb/ae27ebca327117e35cc717a3a87afdcbbf10d5aac52e405d16ebe777357e/laspy-2.7.0-py3-none-any.whl", hash = "sha256:15f5344c62a1023461996bdf5d1ba5fdd813e96694a524fee712931134f3792f", size = 86056, upload-time = "2026-01-14T22:18:40.779Z" },
+]
+
+[[package]]
 name = "lazy-importer"
 version = "0.1.0"
 source = { registry = "https://pypi.org/simple" }
@@ -1928,6 +1942,12 @@ wheels = [
 name = "reef-video-mapper"
 version = "0.1.0"
 source = { editable = "." }
+dependencies = [
+    { name = "laspy" },
+    { name = "numpy", version = "2.2.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.11.*'" },
+    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+]
 
 [package.optional-dependencies]
 map = [
@@ -1945,6 +1965,8 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "deepreefmap", extras = ["gopro", "lingbot-map"], marker = "extra == 'map'", git = "https://github.com/Nishuy52/deepreefmap?rev=07cfa6a1bfaaea5597f1c34b5b8c5252fba470fe" },
+    { name = "laspy", specifier = ">=2.6" },
+    { name = "numpy", specifier = ">=1.26" },
     { name = "torch", marker = "extra == 'map'", specifier = "==2.12.1", index = "https://download.pytorch.org/whl/cu126", conflict = { package = "reef-video-mapper", extra = "map" } },
     { name = "torchvision", marker = "extra == 'map'", specifier = "==0.27.1", index = "https://download.pytorch.org/whl/cu126", conflict = { package = "reef-video-mapper", extra = "map" } },
 ]
