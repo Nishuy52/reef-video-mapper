@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+
+# Data and outputs never go in git (footage, clouds, run directories)
+data/
+runs/
+*.mp4
+*.MP4
+*.insv
+*.las
+*.laz
+*.ply
+*.npz
+
+# Local tooling
+.env
+.idea/
+.vscode/
