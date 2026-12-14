@@ -37,3 +37,29 @@ def test_read_ply_refuses_an_ascii_file(tmp_path):
 
     with pytest.raises(ValueError, match="binary_little_endian"):
         read_ply(path)
+
+
+def _write_header_only(path, header_lines, body=b""):
+    path.write_bytes(("\n".join(header_lines) + "\n").encode("ascii") + body)
+
+
+def test_read_ply_accepts_the_sized_type_names(tmp_path):
+    path = tmp_path / "sized.ply"
+    body = np.array([(1.5, 7)], dtype=[("x", "<f4"), ("red", "u1")]).tobytes()
+    _write_header_only(
+        path,
+        [
+            "ply",
+            "format binary_little_endian 1.0",
+            "element vertex 1",
+            "property float32 x",
+            "property uint8 red",
+            "end_header",
+        ],
+        body,
+    )
+
+    vertices = read_ply(path)
+
+    assert vertices["x"][0] == 1.5
+    assert vertices["red"][0] == 7

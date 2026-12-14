@@ -13,6 +13,14 @@ _NUMPY_TYPES = {
     "uint": "u4",
     "float": "f4",
     "double": "f8",
+    "int8": "i1",
+    "uint8": "u1",
+    "int16": "i2",
+    "uint16": "u2",
+    "int32": "i4",
+    "uint32": "u4",
+    "float32": "f4",
+    "float64": "f8",
 }
 
 
