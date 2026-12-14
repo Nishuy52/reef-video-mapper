@@ -43,8 +43,10 @@ def vertical_fov(h_fov: float, width: int, height: int) -> float:
 def v360_filter(view: ViewDirection, h_fov: float, width: int, height: int) -> str:
     """Give the ffmpeg v360 filter that cuts one Virtual View."""
     v_fov = vertical_fov(h_fov, width, height)
+    # ffmpeg accepts a yaw from -180 to 180 only. For example, 270 becomes -90.
+    yaw = (view.yaw + 180) % 360 - 180
     return (
-        f"v360=input=e:output=flat:yaw={view.yaw}:pitch={view.pitch}:roll=0"
+        f"v360=input=e:output=flat:yaw={yaw}:pitch={view.pitch}:roll=0"
         f":h_fov={h_fov}:v_fov={v_fov:.4f}:w={width}:h={height}"
     )
 

@@ -30,6 +30,12 @@ def test_v360_filter_gives_the_direction_and_the_size():
     assert ":w=1280:h=960" in text
 
 
+def test_v360_filter_gives_a_yaw_that_ffmpeg_accepts():
+    text = v360_filter(ViewDirection(yaw=270, pitch=-30), h_fov=90.0, width=1280, height=960)
+
+    assert ":yaw=-90:" in text
+
+
 def test_pinhole_profile_has_no_distortion_and_the_correct_focal_length():
     profile = pinhole_profile("insta360_view", h_fov=90.0, width=1280, height=960)
 
@@ -125,3 +131,37 @@ def test_cut_virtual_views_writes_the_camera_profile(tmp_path):
 
     profile = json.loads((tmp_path / "views" / "camera_profiles" / "virtual_view.json").read_text())
     assert profile["rectified_pinhole"]["image_size"] == [64, 48]
+
+
+def test_yaw_90_and_yaw_270_look_at_different_sides(tmp_path):
+    import imageio_ffmpeg
+
+    from reefmap.virtual_views import cut_virtual_views
+
+    # The left half of the image is red. The right half is green.
+    width, height = 512, 256
+    frame = np.zeros((height, width, 3), dtype=np.uint8)
+    frame[:, : width // 2] = (200, 30, 30)
+    frame[:, width // 2 :] = (30, 200, 30)
+    recording = tmp_path / "360.mp4"
+    writer = imageio_ffmpeg.write_frames(
+        str(recording), (width, height), fps=10, quality=9, ffmpeg_log_level="error"
+    )
+    writer.send(None)
+    for _ in range(10):
+        writer.send(frame)
+    writer.close()
+
+    paths = cut_virtual_views(
+        recording,
+        tmp_path / "views",
+        views=(ViewDirection(yaw=90, pitch=0), ViewDirection(yaw=270, pitch=0)),
+        h_fov=60.0,
+        width=64,
+        height=48,
+    )
+
+    _, yaw_90 = _mean_colour(paths[0])
+    _, yaw_270 = _mean_colour(paths[1])
+    assert yaw_90.argmax() == 1
+    assert yaw_270.argmax() == 0
