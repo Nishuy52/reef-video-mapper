@@ -5,12 +5,12 @@
 # Relative paths are relative to the directory where you submit the job.
 # You can add options after the Recordings, for example --begin 60 --end 900.
 # To use a GPU with more memory, add an option to sbatch, for example --gpus=a100-40:1.
-# The nodes xgpe0, xgpe2 and xgpe6 have GPU faults, so this job does not use them.
+# The nodes xgpe0, xgpe2, xgpe4 and xgpe6 have GPU faults, so this job does not use them.
 #SBATCH -J reefmap-survey-cloud
 #SBATCH -p gpu
 #SBATCH -t 3:00:00
 #SBATCH --gpus=nv:1
-#SBATCH -x xgpe0,xgpe2,xgpe6
+#SBATCH -x xgpe0,xgpe2,xgpe4,xgpe6
 #SBATCH -c 8
 #SBATCH --mem=48G
 #SBATCH -o reefmap-survey-cloud-%j.out
