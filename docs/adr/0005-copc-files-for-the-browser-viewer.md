@@ -11,6 +11,6 @@ The browser viewer reads COPC files (`.copc.laz`). A COPC file is a LAZ 1.4 file
 
 ## Considered Options
 
-- **PotreeConverter and the Potree 2.0 format**: The releases of PotreeConverter are only for Windows. On Linux, it must be built from the source code with TBB. The format has three files for each cloud, and other tools do not read it.
+- **PotreeConverter and the Potree 2.0 format**: The releases of PotreeConverter are only for Windows. On Linux, you must build it from the source code with TBB. The format has three files for each cloud, and other tools do not read it.
 - **PDAL or untwine to write COPC**: These tools write a better sample, but they are not on PyPI. The cluster does not permit containers, and the project uses only uv environments (ADR 0002).
 - **A full LAZ file without an octree**: The browser must download the full file before it shows the cloud.
