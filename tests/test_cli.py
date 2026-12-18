@@ -76,6 +76,7 @@ def test_survey_cloud_gives_the_options_to_the_stage(tmp_path, monkeypatch):
     assert received["mapping"] == "lingbot_map"
     assert received["begin"] == 5.0
     assert received["end"] is None
+    assert received["segmentation"] == "coralscapesv2-segformer-b5"
 
 
 def test_export_copc_writes_a_copc_file(tmp_path):
