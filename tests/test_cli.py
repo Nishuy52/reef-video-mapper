@@ -103,6 +103,26 @@ def test_usable_segments_writes_the_json_file(tmp_path, monkeypatch):
     assert '"begin": 1.0' in (tmp_path / "segments.json").read_text()
 
 
+def test_virtual_views_gives_the_options_to_the_stage(tmp_path, monkeypatch):
+    from reefmap import cli
+
+    received = {}
+
+    def fake_cut(recording, out_dir, **options):
+        received.update(recording=recording, out_dir=out_dir, **options)
+        return [out_dir / "a.mp4"]
+
+    monkeypatch.setattr(cli, "cut_virtual_views", fake_cut)
+
+    main(["virtual-views", "360.mp4", "--out", str(tmp_path), "--width", "640", "--height", "480"])
+
+    assert str(received["recording"]) == "360.mp4"
+    assert received["out_dir"] == tmp_path
+    assert received["width"] == 640
+    assert received["height"] == 480
+    assert received["h_fov"] == 90.0
+
+
 def test_export_copc_writes_a_copc_file(tmp_path):
     import laspy
     import numpy as np
