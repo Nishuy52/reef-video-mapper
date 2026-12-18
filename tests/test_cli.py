@@ -79,6 +79,30 @@ def test_survey_cloud_gives_the_options_to_the_stage(tmp_path, monkeypatch):
     assert received["segmentation"] == "coralscapesv2-segformer-b5"
 
 
+def test_usable_segments_writes_the_json_file(tmp_path, monkeypatch):
+    from reefmap import cli
+    from reefmap.recording_segments import RecordingSegments
+
+    received = {}
+
+    def fake_find(recording, **options):
+        received["recording"] = recording
+        received.update(options)
+        return RecordingSegments(recording, options["sample_fps"], [(1.0, 40.0)], [])
+
+    monkeypatch.setattr(cli, "find_usable_segments", fake_find)
+
+    main(
+        ["usable-segments", "a.MP4", "--out", str(tmp_path / "segments.json"), "--min-length", "20"]
+    )
+
+    assert str(received["recording"]) == "a.MP4"
+    assert received["sample_fps"] == 2.0
+    assert received["min_length"] == 20.0
+    assert received["max_gap"] == 5.0
+    assert '"begin": 1.0' in (tmp_path / "segments.json").read_text()
+
+
 def test_export_copc_writes_a_copc_file(tmp_path):
     import laspy
     import numpy as np
