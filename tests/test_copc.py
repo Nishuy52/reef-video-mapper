@@ -90,6 +90,20 @@ def test_each_point_is_in_the_cube_of_its_node(tmp_path):
         assert (xyz >= low - step).all() and (xyz <= low + edge + step).all(), node.key
 
 
+def test_each_node_has_its_parent_in_the_hierarchy(tmp_path):
+    # A COPC reader goes down from the root. It does not find a node without a parent.
+    _write_las(tmp_path / "cloud.las", _reef_surface(20_000))
+
+    las_to_copc(tmp_path / "cloud.las", tmp_path / "cloud.copc.laz")
+
+    reader = copclib.FileReader(str(tmp_path / "cloud.copc.laz"))
+    keys = {(n.key.d, n.key.x, n.key.y, n.key.z) for n in reader.GetAllNodes()}
+    assert (0, 0, 0, 0) in keys
+    for d, x, y, z in keys:
+        if d > 0:
+            assert (d - 1, x // 2, y // 2, z // 2) in keys
+
+
 def test_points_at_the_same_position_stay_in_the_cloud(tmp_path):
     xyz = np.repeat(np.array([[1.0, 2.0, 3.0], [4.0, 5.0, 6.0]]), 500, axis=0)
     _write_las(tmp_path / "cloud.las", xyz)
