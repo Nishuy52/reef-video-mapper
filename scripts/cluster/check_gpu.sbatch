@@ -2,12 +2,12 @@
 # Make sure that the reefmap environment can use a GPU on the cluster.
 # Do this job after install.sbatch. Submit it from the repository on the cluster:
 #   sbatch scripts/cluster/check_gpu.sbatch
-# The nodes xgpe0, xgpe2 and xgpe6 have GPU faults, so this job does not use them.
+# The nodes xgpe0, xgpe2, xgpe4 and xgpe6 have GPU faults, so this job does not use them.
 #SBATCH -J reefmap-check-gpu
 #SBATCH -p gpu
 #SBATCH -t 0:10:00
 #SBATCH --gpus=nv:1
-#SBATCH -x xgpe0,xgpe2,xgpe6
+#SBATCH -x xgpe0,xgpe2,xgpe4,xgpe6
 #SBATCH -c 2
 #SBATCH --mem=8G
 #SBATCH -o reefmap-check-gpu-%j.out

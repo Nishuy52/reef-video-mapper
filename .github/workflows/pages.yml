@@ -1,0 +1,56 @@
+name: pages
+
+# Publish the point cloud viewer on GitHub Pages.
+# The viewer is in viewer/. This workflow adds the Potree 1.8.2 release in potree/.
+# The point clouds are not on the website. They are COPC files on Hugging Face Datasets.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "viewer/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  POTREE_URL: https://github.com/potree/potree/releases/download/1.8.2/Potree_1.8.2.zip
+  POTREE_SHA256: c140a8bce0ce129de762fbc0fd3ba7c21120ffd36d423dd2755abb39f32aebe5
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get Potree
+        run: |
+          curl --fail --location --silent --show-error --output potree.zip "$POTREE_URL"
+          echo "$POTREE_SHA256  potree.zip" | sha256sum --check
+          unzip -q potree.zip -d potree-release
+          potree_js="$(find potree-release -path '*/build/potree/potree.js' | head -n 1)"
+          root="$(dirname "$(dirname "$(dirname "$potree_js")")")"
+          mkdir -p _site/potree
+          cp -r "$root/build" "$root/libs" "$root/LICENSE" _site/potree/
+      - name: Add the viewer
+        run: cp viewer/* _site/
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

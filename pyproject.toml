@@ -6,6 +6,7 @@ readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.10,<3.13"
 dependencies = [
+    "copclib>=2.6.3",
     "imageio-ffmpeg>=0.5",
     "laspy>=2.6",
     "numpy>=1.26",
@@ -32,7 +33,7 @@ module-name = "reefmap"
 
 [tool.uv.sources]
 # Use the fork at a fixed commit. Change the commit only after a test on the cluster.
-deepreefmap = { git = "https://github.com/Nishuy52/deepreefmap", rev = "07cfa6a1bfaaea5597f1c34b5b8c5252fba470fe" }
+deepreefmap = { git = "https://github.com/Nishuy52/deepreefmap", rev = "0a7a4c76431c1e11318396c4573dc79299b13242" }
 torch = [{ index = "pytorch-cu126", extra = "map" }]
 torchvision = [{ index = "pytorch-cu126", extra = "map" }]
 
@@ -43,6 +44,7 @@ explicit = true
 
 [dependency-groups]
 dev = [
+    "lazrs>=0.6",
     "pytest>=9.2.0",
     "ruff>=0.17.7",
 ]
