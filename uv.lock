@@ -349,7 +349,7 @@ wheels = [
 [[package]]
 name = "deepreefmap"
 version = "1.2.0"
-source = { git = "https://github.com/Nishuy52/deepreefmap?rev=07cfa6a1bfaaea5597f1c34b5b8c5252fba470fe#07cfa6a1bfaaea5597f1c34b5b8c5252fba470fe" }
+source = { git = "https://github.com/Nishuy52/deepreefmap?rev=0a7a4c76431c1e11318396c4573dc79299b13242#0a7a4c76431c1e11318396c4573dc79299b13242" }
 dependencies = [
     { name = "huggingface-hub" },
     { name = "imageio", version = "2.38.0", source = { registry = "https://pypi.org/simple" }, extra = ["ffmpeg"], marker = "python_full_version < '3.11'" },
@@ -1964,7 +1964,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "deepreefmap", extras = ["gopro", "lingbot-map"], marker = "extra == 'map'", git = "https://github.com/Nishuy52/deepreefmap?rev=07cfa6a1bfaaea5597f1c34b5b8c5252fba470fe" },
+    { name = "deepreefmap", extras = ["gopro", "lingbot-map"], marker = "extra == 'map'", git = "https://github.com/Nishuy52/deepreefmap?rev=0a7a4c76431c1e11318396c4573dc79299b13242" },
     { name = "laspy", specifier = ">=2.6" },
     { name = "numpy", specifier = ">=1.26" },
     { name = "torch", marker = "extra == 'map'", specifier = "==2.12.1", index = "https://download.pytorch.org/whl/cu126", conflict = { package = "reef-video-mapper", extra = "map" } },
