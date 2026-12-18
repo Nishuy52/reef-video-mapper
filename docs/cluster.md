@@ -60,6 +60,13 @@ The job stops after 3 hours. For a long Survey, make more than one Survey Cloud 
 
 The units of the Survey Cloud are not metres yet. A later step adds the Metric Scale.
 
+The Survey Cloud is level: its +z axis points up. `survey_cloud.json` tells the source of the up direction:
+
+- `gravity`: the gravity sensor of the camera gave the up direction. GoPro Recordings have gravity values.
+- `geometry`: the shape of the reef and the positions of the cameras gave the up direction. This estimate is not correct on a wall or a steep slope.
+
+`survey_cloud.json` also gives the rotation from the DeepReefMap coordinates to the level coordinates. To turn the camera poses in `deepreefmap/mapping_outputs.npz` to the level coordinates, multiply each pose by the rotation on the left side. In Python, the level pose is `level_pose[:3, :] = rotation @ pose[:3, :]` for each 4 × 4 pose in `poses_w_c`.
+
 ## Find the Usable Segments
 
 This step does not use a GPU. Do it in a CPU job, because on the login node each user can operate only 64 processes.
@@ -79,7 +86,7 @@ The limits that classify the frames are first estimates. The `frames` list in `s
 
 ## Use an Insta360 Recording
 
-DeepReefMap cannot read a 360° Recording. Cut it into Virtual Views first.
+DeepReefMap does not read a 360° Recording. Cut it into Virtual Views first.
 
 1. Export the Recording from Insta360 Studio as an equirectangular `.mp4` file.
 2. Put the file on the cluster, for example in `~/reef-data/<site>/<survey>/`.

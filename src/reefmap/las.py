@@ -1,5 +1,6 @@
 """Write DeepReefMap point clouds as LAS files, the file type of LiDAR scanners."""
 
+from collections.abc import Callable
 from pathlib import Path
 
 import laspy
@@ -18,10 +19,19 @@ _SCALE = 0.0001
 _MAX_STEPS = 2**31 - 1
 
 
-def ply_to_las(ply_path: Path, las_path: Path) -> None:
-    """Write the points of a DeepReefMap PLY file to a LAS 1.4 file."""
+def ply_to_las(
+    ply_path: Path,
+    las_path: Path,
+    transform: Callable[[np.ndarray], np.ndarray] | None = None,
+) -> None:
+    """Write the points of a DeepReefMap PLY file to a LAS 1.4 file.
+
+    If you give transform, it changes the N x 3 positions before they go into the LAS file.
+    """
     vertices = read_ply(ply_path)
     xyz = np.column_stack([vertices["x"], vertices["y"], vertices["z"]]).astype(np.float64)
+    if transform is not None:
+        xyz = transform(xyz)
     _check_positions(xyz)
 
     header = laspy.LasHeader(point_format=7, version="1.4")
