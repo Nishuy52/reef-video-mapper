@@ -23,7 +23,7 @@ def _write_las(path, xyz, classes=None):
 
 
 def _reef_surface(count, seed=0):
-    """Make points on a rough surface, as a reef cloud is a surface and not a volume."""
+    """Make points on a rough surface, because a Survey Cloud is a surface and not a volume."""
     rng = np.random.default_rng(seed)
     x = rng.uniform(-10.0, 30.0, count)
     y = rng.uniform(5.0, 15.0, count)
