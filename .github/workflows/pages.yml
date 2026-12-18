@@ -2,7 +2,7 @@ name: pages
 
 # Publish the point cloud viewer on GitHub Pages.
 # The viewer is in viewer/. This workflow adds the Potree 1.8.2 release in potree/.
-# The point clouds are not in the site. They are COPC files on Hugging Face Datasets.
+# The point clouds are not on the website. They are COPC files on Hugging Face Datasets.
 
 on:
   push:

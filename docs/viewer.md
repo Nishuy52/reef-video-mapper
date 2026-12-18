@@ -1,6 +1,6 @@
 # Show a point cloud in a browser
 
-The viewer is a Potree 1.8.2 page in `viewer/`. The `pages` workflow publishes it on GitHub Pages at `https://nishuy52.github.io/reef-video-mapper/`. The point clouds are not in the site. They are COPC files on Hugging Face Datasets.
+The viewer is a Potree 1.8.2 page in `viewer/`. The `pages` workflow publishes it on the GitHub Pages website at `https://nishuy52.github.io/reef-video-mapper/`. The point clouds are not on the website. They are COPC files on Hugging Face Datasets.
 
 A COPC file is a LAZ file that keeps the points in an octree. The viewer reads only the nodes that it shows, with HTTP range requests. For this reason, a large cloud starts to show quickly.
 
@@ -16,7 +16,7 @@ A cloud of 5 million points takes approximately 40 seconds and 1 GB of memory.
 
 ## Publish the COPC file
 
-1. Upload the COPC file to the Hugging Face dataset of the project, for example with the `hf` command:
+1. Upload the COPC file to the dataset of the project on Hugging Face Datasets, for example with the `hf` command:
 
    ```bash
    hf upload --repo-type dataset <user>/<dataset> survey_cloud.copc.laz <site>/<survey>.copc.laz
@@ -49,8 +49,9 @@ The server of the file must accept range requests and cross-origin requests. Hug
 ## Examine the viewer on your computer
 
 1. Download the [Potree 1.8.2 release](https://github.com/potree/potree/releases/tag/1.8.2) and extract it.
-2. Make a directory with the files of the viewer, and put the `build` and `libs` directories of the release in `potree/`.
-3. Serve the directory with an HTTP server that accepts range requests. The `http.server` module of Python does not accept range requests.
+2. Copy the files in `viewer/` to a new directory.
+3. Copy the `build` and `libs` directories of the release to `potree/` in the new directory.
+4. Serve the directory with an HTTP server that accepts range requests. The `http.server` module of Python does not accept range requests.
 
 ## Start GitHub Pages
 
