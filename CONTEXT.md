@@ -44,6 +44,10 @@ _Avoid_: Merged cloud, master map
 The condition where one unit in a cloud is equal to one metre. Each cloud records the source of its scale and the possible error.
 _Avoid_: Real size, scaled
 
+**Level**:
+The condition where the +z axis of a cloud points up, opposite to gravity. Each cloud records the source of its up direction: gravity or the shape of the reef.
+_Avoid_: Aligned, upright, gravity-aligned
+
 **Scale Reference**:
 An object of known size that a Recording shows, for example the scuba cylinder of a buddy diver. The software uses it to set the Metric Scale.
 _Avoid_: Scale bar, marker, target
