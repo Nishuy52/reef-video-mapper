@@ -94,3 +94,13 @@ def test_ply_to_las_refuses_a_cloud_that_is_too_wide_for_las(tmp_path):
 
     with pytest.raises(ValueError, match="too wide"):
         ply_to_las(tmp_path / "cloud.ply", tmp_path / "cloud.las")
+
+
+def test_ply_to_las_applies_the_transform_to_the_positions(tmp_path):
+    _write_cloud(tmp_path / "cloud.ply")
+
+    ply_to_las(tmp_path / "cloud.ply", tmp_path / "cloud.las", transform=lambda xyz: xyz + 10.0)
+
+    las = laspy.read(tmp_path / "cloud.las")
+    np.testing.assert_allclose(las.x, [10.0, 11.5, 7.75], atol=1e-4)
+    np.testing.assert_allclose(las.z, [14.0, 15.25, 9.0], atol=1e-4)
