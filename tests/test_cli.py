@@ -42,3 +42,18 @@ def test_export_las_writes_a_las_file(tmp_path):
     main(["export-las", str(tmp_path / "cloud.ply"), str(tmp_path / "cloud.las")])
 
     assert len(laspy.read(tmp_path / "cloud.las").points) == 1
+
+
+def test_export_copc_writes_a_copc_file(tmp_path):
+    import laspy
+    import numpy as np
+
+    header = laspy.LasHeader(point_format=7, version="1.4")
+    las = laspy.LasData(header)
+    las.x, las.y, las.z = np.array([1.0, 2.0]), np.array([3.0, 4.0]), np.array([5.0, 6.0])
+    las.write(tmp_path / "cloud.las")
+
+    main(["export-copc", str(tmp_path / "cloud.las"), str(tmp_path / "cloud.copc.laz")])
+
+    with laspy.CopcReader.open(tmp_path / "cloud.copc.laz") as reader:
+        assert len(reader.query()) == 2

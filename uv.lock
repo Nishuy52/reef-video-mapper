@@ -210,6 +210,29 @@ wheels = [
 ]
 
 [[package]]
+name = "copclib"
+version = "2.6.3"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/9d/b5/b8a2b309758f6ade68ce96e00c2d9d9096f50455e4e61260c6b3f398888d/copclib-2.6.3.tar.gz", hash = "sha256:029908d1aa12550987a1bdcf6a70008e73f6c6a00f1644e6c87886c2617967c9", size = 141223, upload-time = "2025-05-20T16:10:32.895Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/d1/fb/b752f2a6c69eba365c9ffd7742a2e3a1faf4529873507562d4aec002e094/copclib-2.6.3-cp310-cp310-macosx_10_9_x86_64.whl", hash = "sha256:1d37d2a352deb22cdab126bfd5a389a2a913d8aa8c245e7a3669a3ac62702bb2", size = 513672, upload-time = "2025-05-20T16:09:43.894Z" },
+    { url = "https://files.pythonhosted.org/packages/55/14/49dc920dd3505d395d00228ba92fa254f1745c60e3fa286c42b91767c967/copclib-2.6.3-cp310-cp310-macosx_11_0_arm64.whl", hash = "sha256:91e5151e4a08417773975fb9c303175d429d7318a5ebda2ede5060a5b9e7af41", size = 468561, upload-time = "2025-05-20T16:09:45.633Z" },
+    { url = "https://files.pythonhosted.org/packages/f5/68/28abc3194b0b22cdc2b5eed5140ab763ddda8e8c1a0e8ad62f77fd04a422/copclib-2.6.3-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:4362e1cb7f1e5fadbb9985733cea29a92388b7ef40675de4663a456ae8bce4fb", size = 738842, upload-time = "2025-05-20T16:09:46.642Z" },
+    { url = "https://files.pythonhosted.org/packages/f1/7c/b047d3c95c68fa8a9e0f8ef3c4e19d95f2046d05e0f76e9263dd77274a45/copclib-2.6.3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:a00cc8a1bc9f79a387d0e01dc0e27b52ae06dd39b4057be09abaec312ab0f2a7", size = 783252, upload-time = "2025-05-20T16:09:47.978Z" },
+    { url = "https://files.pythonhosted.org/packages/5f/89/1ef7a3e1ce132b46f2cf35c4575a12daf7ed926ac1aeb5dfe959138d054a/copclib-2.6.3-cp310-cp310-win_amd64.whl", hash = "sha256:bf5b039ba1e1c1e65ca7ccde2fac57499602795662c12fe53fe2562d99f3db40", size = 653279, upload-time = "2025-05-20T16:09:49.516Z" },
+    { url = "https://files.pythonhosted.org/packages/51/4b/9db9c38432a66f7a36cad8500e9962547141cc00b99beec678c56d445aa0/copclib-2.6.3-cp311-cp311-macosx_10_9_x86_64.whl", hash = "sha256:e97a8c5cc74ed02ef9d80fba8dbe759fe6e4893b21edb4a0462e501e97289deb", size = 514928, upload-time = "2025-05-20T16:09:50.833Z" },
+    { url = "https://files.pythonhosted.org/packages/41/97/31aa1c0a25e9265e28805176a7e0dc8829c6448eea02b5a28c7e61a8bbdc/copclib-2.6.3-cp311-cp311-macosx_11_0_arm64.whl", hash = "sha256:7183a204ccfada96f0dcf0597d1c8e2ed6619d2740e1eae2313e627cae9c0ca1", size = 469782, upload-time = "2025-05-20T16:09:52.36Z" },
+    { url = "https://files.pythonhosted.org/packages/a0/47/4f4f913af0c1f62670cd3123ae756df19adafd08e4c76b546de3a589e16f/copclib-2.6.3-cp311-cp311-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:68d915fb39a38c1b65df591b1870ceaa979285dbfef3f399a4e76b4cc66d75c7", size = 740459, upload-time = "2025-05-20T16:09:53.418Z" },
+    { url = "https://files.pythonhosted.org/packages/f0/7c/03c98489f7e5a3c88abb6bfa8f4d98bc9c57a74c6673ed77893ba15c257d/copclib-2.6.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:0f8c9d2dcc74ee50f4ad3e1d70abe51c2f756eaa1d7f38690db7b8c40790f622", size = 785845, upload-time = "2025-05-20T16:09:54.79Z" },
+    { url = "https://files.pythonhosted.org/packages/82/4d/1cdd39a42eb609815ed9d4dbb4db4f398e07c9a7a3a9e0c24fb97a9b607a/copclib-2.6.3-cp311-cp311-win_amd64.whl", hash = "sha256:d90406f2635e58590bca156d6ad28fa93a6ea585d0fd662dfc7113b2d9a40f6d", size = 653433, upload-time = "2025-05-20T16:09:56.019Z" },
+    { url = "https://files.pythonhosted.org/packages/6f/78/f7a232a96f947103c42db54960791e0ef36031ce0d94c8cc76fa1c5c325f/copclib-2.6.3-cp312-cp312-macosx_10_13_x86_64.whl", hash = "sha256:8225161f3ddfa9f20283dbe8a18c928e662da3cad0321ea26d848e34cca47bda", size = 521644, upload-time = "2025-05-20T16:09:57.362Z" },
+    { url = "https://files.pythonhosted.org/packages/17/33/85a9601a169a3e54aeed6a19eb102d6ee3a49635cf1007eb7698e643fc08/copclib-2.6.3-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:904d379e91bfa3493e4413193059bb92ab499143c6722aa5a96d59ff750be8d2", size = 472238, upload-time = "2025-05-20T16:09:58.381Z" },
+    { url = "https://files.pythonhosted.org/packages/fe/65/3dbace72baf5b0a54b3d05f277a0aa801e66c40bc193a26f55ac2d51b2eb/copclib-2.6.3-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:e3049fea33592a612aec03a42976800a94b605f7a5c70a627792736c6153bc8e", size = 740434, upload-time = "2025-05-20T16:09:59.692Z" },
+    { url = "https://files.pythonhosted.org/packages/6f/c3/ed84fcb41c4e05cea2088051d9100f87250c8f412075b8e2798f3172beda/copclib-2.6.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:b9303328f56060bca1385a26a7d9384184c17088971f7bb4d7f410e208ada5ad", size = 785628, upload-time = "2025-05-20T16:10:00.745Z" },
+    { url = "https://files.pythonhosted.org/packages/ee/07/8d6092fa06c05b351b5395f80a17230a2343d7b5488ab096f50b7bb6dc6b/copclib-2.6.3-cp312-cp312-win_amd64.whl", hash = "sha256:a1765201ce3089afe577c257144a38bd03e64e7146ac62263a61aad6029af606", size = 656351, upload-time = "2025-05-20T16:10:02.282Z" },
+]
+
+[[package]]
 name = "cuda-bindings"
 version = "12.9.10"
 source = { registry = "https://pypi.org/simple" }
@@ -978,6 +1001,32 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/9c/5d/5a540ac25dcc57fa77691363bb753363b192a3759aefef4b40e1250ddb17/laspy-2.7.0.tar.gz", hash = "sha256:f56feb5445e75d6ff12ee814aab6a35339290e75264ff277c6bf553f3025a3f5", size = 1929624, upload-time = "2026-01-14T22:18:42.856Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/ed/fb/ae27ebca327117e35cc717a3a87afdcbbf10d5aac52e405d16ebe777357e/laspy-2.7.0-py3-none-any.whl", hash = "sha256:15f5344c62a1023461996bdf5d1ba5fdd813e96694a524fee712931134f3792f", size = 86056, upload-time = "2026-01-14T22:18:40.779Z" },
+]
+
+[[package]]
+name = "lazrs"
+version = "0.9.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/47/76/6a28b843964d59083c0ca6470268848d7268e035e215d152d7bcfa0d6eb9/lazrs-0.9.0.tar.gz", hash = "sha256:6a5dfeba24da5544580712f687cf2539f797092baa661f4bf057a1ffa3c88746", size = 10337, upload-time = "2026-11-16T11:10:22.474Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/67/97/11a3660ba7432f546ad4fb33b62ab83c6fee42c9b99712c7a6544f192a23/lazrs-0.9.0-cp310-cp310-macosx_10_12_x86_64.whl", hash = "sha256:fc00e22ad2acbe8963e763b66514eb7d068565f3ae6dc23d60778a8b3a1aa618", size = 594388, upload-time = "2026-11-16T11:08:59.732Z" },
+    { url = "https://files.pythonhosted.org/packages/ba/6e/255dd0c2017956d3a956878f618a9df0d471ee29515ae399accb59ba779a/lazrs-0.9.0-cp310-cp310-macosx_11_0_arm64.whl", hash = "sha256:d5faf0341bcc6501dc08ffba45bf59c73653dd5b71c956687f5367e611904619", size = 600998, upload-time = "2026-11-16T11:09:01.916Z" },
+    { url = "https://files.pythonhosted.org/packages/6f/ba/f642e4d4e7fe8950793eeb9857ab0f3d379e4221bb41b917a3b2d0023cb2/lazrs-0.9.0-cp310-cp310-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:3d391d6fcaa05ed62c459210ec3b0d171a4d1931dd665fdccc619309336857c3", size = 675391, upload-time = "2026-11-16T11:09:04.336Z" },
+    { url = "https://files.pythonhosted.org/packages/30/03/22eed27cdef345a289fa6c36e58b7977e9119a891d1e42c30cbd9473453e/lazrs-0.9.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:3f76b15754b607fe42324081de2bf4f146b2e6cd2ed0f162a5e76d4cee3c9413", size = 660905, upload-time = "2026-11-16T11:09:06.621Z" },
+    { url = "https://files.pythonhosted.org/packages/b7/dc/ab1f02cb0f907fe4e09bb34fb1154b0f870024f73311d2b874f3f5ab7aef/lazrs-0.9.0-cp310-cp310-win32.whl", hash = "sha256:eba5e6eead10ee78cf0716248376bf5e640447d547dae2922f1a769d4b41c29f", size = 432780, upload-time = "2026-11-16T11:09:08.738Z" },
+    { url = "https://files.pythonhosted.org/packages/c2/bc/40d836873351f29cddbf61eadff1ab4da46583d36b7a398f817e989b720b/lazrs-0.9.0-cp310-cp310-win_amd64.whl", hash = "sha256:efcbab00238128aae2c3d84634c8e322d63a65d10e014e07d4f3489bf21bb087", size = 444287, upload-time = "2026-11-16T11:09:10.739Z" },
+    { url = "https://files.pythonhosted.org/packages/ec/97/85a521c79d3ce069e2bf47b07e37069a1540131c561c25603b8404a9a3a6/lazrs-0.9.0-cp311-cp311-macosx_10_12_x86_64.whl", hash = "sha256:496511e244118e0b95ceaa64f7bad6c6890e3ff89ee17911fb4cfdf00df3be27", size = 593886, upload-time = "2026-11-16T11:09:12.653Z" },
+    { url = "https://files.pythonhosted.org/packages/d7/48/9a5e0a763a6a11c535a2b8a95ea5cd02e9b7964ca88a1f77a33be52bf064/lazrs-0.9.0-cp311-cp311-macosx_11_0_arm64.whl", hash = "sha256:c7f66c132bf60a8a85b09d7b7c22f2e834d40579989f0b9ac2eba51dab7b8308", size = 600784, upload-time = "2026-11-16T11:09:14.499Z" },
+    { url = "https://files.pythonhosted.org/packages/03/16/05cf9793d649b25954ad968f3d90871e2e02127b39e519322b7e2c420b8a/lazrs-0.9.0-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:b09f7cc4704783321e28226aea0ed430b34bca6db76640db43f5c24b8f94f347", size = 675003, upload-time = "2026-11-16T11:09:16.24Z" },
+    { url = "https://files.pythonhosted.org/packages/7e/41/7fdfbed6d3e7a5e50175336e28545a9d1710db133c1481f530ab4ff8615a/lazrs-0.9.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:e3bce340a25c1ac1fa55d5ea241322d80f8a8c39667115322b06101dfac228f3", size = 661099, upload-time = "2026-11-16T11:09:17.786Z" },
+    { url = "https://files.pythonhosted.org/packages/93/96/8bb5aa2227d2ce1877d2620e60f5f821a6aa9cd13ed8d438cf6b3d9d5f10/lazrs-0.9.0-cp311-cp311-win32.whl", hash = "sha256:f14f8645e97861020dfb7e26e62ed8b23f03ea8a5f9e39b3d251bd3d3ea2396b", size = 434256, upload-time = "2026-11-16T11:09:19.409Z" },
+    { url = "https://files.pythonhosted.org/packages/3c/e0/5373936a1430a78c207218ebda38ded336edfe68801d250df1c11e84e9a6/lazrs-0.9.0-cp311-cp311-win_amd64.whl", hash = "sha256:2ead3dcc1a3643e1219a48391feb2f5fa97a1c6905445a61eb9f85beca20020f", size = 444328, upload-time = "2026-11-16T11:09:21.052Z" },
+    { url = "https://files.pythonhosted.org/packages/5a/ec/a624972e2bfcdcfb852fc66a79250e6ee9d5c28696f714bf2f3be96c5f6c/lazrs-0.9.0-cp312-cp312-macosx_10_12_x86_64.whl", hash = "sha256:9f3e7b32600abc9b334ce901f6ae053d66512f8bce50aa42addcee7e457d339a", size = 594596, upload-time = "2026-11-16T11:09:22.889Z" },
+    { url = "https://files.pythonhosted.org/packages/c1/ac/e1bffcd0d546825426021f7a4a6bc23cd5c81380b89498a720d4a42bf67f/lazrs-0.9.0-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:810b7cf726ac8b7b931388a4911ecbd249873d07a3d8b3063ae2c8369cfd5614", size = 591370, upload-time = "2026-11-16T11:09:24.522Z" },
+    { url = "https://files.pythonhosted.org/packages/87/3a/07bb4d11f155cddff15d76953cffc815740adc23f09ab81823427a506bf5/lazrs-0.9.0-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:a8dfebc291505240b68833c665495fc986cfc5d2afc3176ceea10379dd1f0e61", size = 668851, upload-time = "2026-11-16T11:09:26.37Z" },
+    { url = "https://files.pythonhosted.org/packages/94/88/46a5e5f1ba14c6f8c85e79380157b4a043d4e6194beea2646a8a5a500919/lazrs-0.9.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:53a3ed2424a226d47bf6e940d83f89abbbc1f53b2b5e4348b0fb76c93f97feba", size = 655736, upload-time = "2026-11-16T11:09:27.757Z" },
+    { url = "https://files.pythonhosted.org/packages/40/c2/7985be0e6f98e4ed580459e377c1a734352aa3ca90608c8ddad3fc462e9d/lazrs-0.9.0-cp312-cp312-win32.whl", hash = "sha256:1d7937f3a807517a08fc623aee05d47b7d0d439522627a310ce2935ceda05488", size = 430151, upload-time = "2026-11-16T11:09:29.644Z" },
+    { url = "https://files.pythonhosted.org/packages/7a/49/38ad0925ca66d30b124bbfbc068dab58149bd7663bf81275040e76c4f887/lazrs-0.9.0-cp312-cp312-win_amd64.whl", hash = "sha256:3ffe965d20be49b31a439b8a0a6439ba1810746c23922f2bc72c4a8a77fba5d2", size = 439876, upload-time = "2026-11-16T11:09:31.074Z" },
 ]
 
 [[package]]
@@ -1943,6 +1992,7 @@ name = "reef-video-mapper"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "copclib" },
     { name = "laspy" },
     { name = "numpy", version = "2.2.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.11.*'" },
@@ -1958,12 +2008,14 @@ map = [
 
 [package.dev-dependencies]
 dev = [
+    { name = "lazrs" },
     { name = "pytest" },
     { name = "ruff" },
 ]
 
 [package.metadata]
 requires-dist = [
+    { name = "copclib", specifier = ">=2.6.3" },
     { name = "deepreefmap", extras = ["gopro", "lingbot-map"], marker = "extra == 'map'", git = "https://github.com/Nishuy52/deepreefmap?rev=07cfa6a1bfaaea5597f1c34b5b8c5252fba470fe" },
     { name = "laspy", specifier = ">=2.6" },
     { name = "numpy", specifier = ">=1.26" },
@@ -1974,6 +2026,7 @@ provides-extras = ["map"]
 
 [package.metadata.requires-dev]
 dev = [
+    { name = "lazrs", specifier = ">=0.6" },
     { name = "pytest", specifier = ">=9.2.0" },
     { name = "ruff", specifier = ">=0.17.7" },
 ]
