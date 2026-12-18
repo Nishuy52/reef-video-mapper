@@ -60,6 +60,13 @@ The job stops after 3 hours. For a long Survey, make more than one Survey Cloud 
 
 The units of the Survey Cloud are not metres yet. A later step adds the Metric Scale.
 
+The Survey Cloud is level: its +z axis points up. `survey_cloud.json` tells the source of the up direction:
+
+- `gravity`: the gravity sensor of the camera gave the up direction. GoPro Recordings have gravity values.
+- `geometry`: the shape of the reef and the positions of the cameras gave the up direction. This estimate is not correct on a wall or a steep slope.
+
+`survey_cloud.json` also gives the rotation from the DeepReefMap coordinates to the level coordinates. Use it to turn the camera poses in `deepreefmap/mapping_outputs.npz`.
+
 ## Find the Usable Segments
 
 This step does not use a GPU. Do it in a CPU job, because on the login node each user can operate only 64 processes.
