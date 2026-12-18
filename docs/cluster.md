@@ -42,3 +42,20 @@ This procedure installs the reefmap environment on the NUS SoC Compute Cluster. 
 
 1. Do `git pull` in `~/reef-video-mapper`.
 2. Do steps 3 to 6 of the procedure again.
+
+## Make a Survey Cloud
+
+1. Put the Recordings of one Survey on the cluster, for example in `~/reef-data/<site>/<survey>/`.
+2. Submit the Survey Cloud job. Give the output directory, the camera profile and the Recordings in their sequence:
+
+   ```bash
+   sbatch ~/reef-video-mapper/scripts/cluster/survey_cloud.sbatch ~/reef-runs/<survey> gopro_hero_10 ~/reef-data/<site>/<survey>/GX010001.MP4
+   ```
+
+3. To use only a part of the Recordings, add `--begin` and `--end` in seconds after the Recordings.
+4. Examine the last line of `reefmap-survey-cloud-<job>.out`. It must show `reefmap survey cloud: OK`.
+5. Copy `~/reef-runs/<survey>/survey_cloud.las` to your computer. Open it in CloudCompare.
+
+The job stops after 3 hours. For a long Survey, make more than one Survey Cloud with `--begin` and `--end`.
+
+The units of the Survey Cloud are not metres yet. A later step adds the Metric Scale.
