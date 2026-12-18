@@ -5,6 +5,7 @@ from collections.abc import Sequence
 from pathlib import Path
 
 from reefmap import __version__
+from reefmap.copc import las_to_copc
 from reefmap.las import ply_to_las
 from reefmap.survey_cloud import DEFAULT_MAPPING, DEFAULT_SEGMENTATION, make_survey_cloud
 
@@ -43,6 +44,11 @@ def main(argv: Sequence[str] | None = None) -> None:
     )
     survey_cloud.add_argument("--begin", type=float, help="the begin time in seconds")
     survey_cloud.add_argument("--end", type=float, help="the end time in seconds")
+    export_copc = subcommands.add_parser(
+        "export-copc", help="Write a LAS point cloud as a COPC file for a browser viewer."
+    )
+    export_copc.add_argument("las", type=Path, help="the LAS file")
+    export_copc.add_argument("copc", type=Path, help="the COPC file to write, *.copc.laz")
 
     args = parser.parse_args(argv)
     if args.subcommand == "export-las":
@@ -58,3 +64,5 @@ def main(argv: Sequence[str] | None = None) -> None:
             segmentation=args.segmentation,
         )
         print(las_path)
+    elif args.subcommand == "export-copc":
+        las_to_copc(args.las, args.copc)
