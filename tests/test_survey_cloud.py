@@ -18,11 +18,11 @@ def _write_mapping_outputs(deepreefmap_dir, gravity=True):
     poses[:, 0, 3] = np.linspace(0.0, 10.0, 20)
     poses[:, 2, 3] = 2.0
     down_in_camera = np.tile([0.0, 0.0, 1.0], (20, 1))
-    np.savez(
-        deepreefmap_dir / "mapping_outputs.npz",
-        poses_w_c=poses,
-        gravity_vectors=down_in_camera if gravity else np.zeros((0, 3)),
-    )
+    arrays = {"poses_w_c": poses}
+    if gravity is not None:
+        # DeepReefMap keeps an empty array if the Recording has no gravity values.
+        arrays["gravity_vectors"] = down_in_camera if gravity else np.zeros((0, 3))
+    np.savez(deepreefmap_dir / "mapping_outputs.npz", **arrays)
 
 
 def test_reconstruct_command_gives_the_recordings_in_sequence(tmp_path):
@@ -151,16 +151,16 @@ def _fake_deepreefmap(points, tilt, gravity=True):
         outputs = np.load(out / "mapping_outputs.npz")
         poses = outputs["poses_w_c"]
         poses[:, :3, :] = np.einsum("ij,njk->nik", tilt, poses[:, :3, :])
-        np.savez(
-            out / "mapping_outputs.npz",
-            poses_w_c=poses,
-            gravity_vectors=outputs["gravity_vectors"],
-        )
+        arrays = {name: outputs[name] for name in outputs.files}
+        arrays["poses_w_c"] = poses
+        np.savez(out / "mapping_outputs.npz", **arrays)
 
     return fake_run
 
 
-@pytest.mark.parametrize(("gravity", "source"), [(True, "gravity"), (False, "geometry")])
+@pytest.mark.parametrize(
+    ("gravity", "source"), [(True, "gravity"), (False, "geometry"), (None, "geometry")]
+)
 def test_make_survey_cloud_makes_the_cloud_level(tmp_path, gravity, source):
     recording = tmp_path / "a.MP4"
     recording.write_bytes(b"")
