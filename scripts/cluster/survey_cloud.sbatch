@@ -33,7 +33,7 @@ export PATH="$HOME/.local/bin:$PATH"
 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
 # DeepReefMap uses the CPU if torch does not find the GPU. Then the job is too slow, so stop it.
 if ! uv run --project "$project" --no-sync python -c "import sys, torch; sys.exit(not torch.cuda.is_available())"; then
-    echo "torch does not find the GPU on $(hostname). Submit the job again and exclude this node with -x." >&2
+    echo "torch does not find the GPU on $(hostname). To exclude this node, submit the job again with -x." >&2
     exit 1
 fi
 uv run --project "$project" --no-sync reefmap survey-cloud "$@" --camera-profile "$camera_profile" --out "$out_dir"
