@@ -67,8 +67,10 @@ This step does not use a GPU. Do it in a CPU job, because on the login node each
 1. Submit the job:
 
    ```bash
-   sbatch -p normal -t 1:00:00 -c 4 --mem=8G --wrap "uv run --project ~/reef-video-mapper --no-sync reefmap usable-segments ~/reef-data/<site>/<survey>/GX010001.MP4 --out segments.json"
+   sbatch -p normal -t 1:00:00 -c 4 --mem=8G --wrap "$HOME/.local/bin/uv run --project $HOME/reef-video-mapper --no-sync reefmap usable-segments $HOME/reef-data/<site>/<survey>/GX010001.MP4 --out segments.json"
    ```
+
+   The job does not find `uv` on the `PATH`. For this reason, the command gives the full path of `uv`.
 
 2. Examine `segments.json`. Each item in `segments` has the `begin` and `end` time of a Usable Segment in seconds.
 3. Give these times to the Survey Cloud job with `--begin` and `--end`.
