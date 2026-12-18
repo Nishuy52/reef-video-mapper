@@ -13,7 +13,8 @@ from reefmap.level import UpDirection, find_up, rotation_to_up
 # LingBot-Map has an Apache-2.0 licence and it operates on long Recordings.
 DEFAULT_MAPPING = "lingbot_map"
 # This SegFormer model has an Apache-2.0 licence and the 39 Coralscapes V2 classes. The DeepReefMap
-# default uses the gated DINOv3 backbone, which needs a Hugging Face login and an accepted licence.
+# default uses the gated DINOv3 backbone. It operates only with a Hugging Face login and an
+# accepted licence.
 DEFAULT_SEGMENTATION = "coralscapesv2-segformer-b5"
 
 Runner = Callable[..., object]

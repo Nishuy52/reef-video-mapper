@@ -24,7 +24,9 @@ def las_to_copc(las_path: Path, copc_path: Path) -> None:
     las = laspy.read(las_path)
     point_format = las.header.point_format
     if point_format.id not in _COPC_POINT_FORMATS:
-        raise ValueError(f"COPC needs point format 6, 7 or 8, but the format is {point_format.id}")
+        raise ValueError(
+            f"COPC must have point format 6, 7 or 8, but the format is {point_format.id}"
+        )
     if point_format.num_extra_bytes:
         raise ValueError("the LAS file has extra bytes, and this writer does not keep them")
     if len(las.points) == 0:

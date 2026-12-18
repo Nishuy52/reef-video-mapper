@@ -39,7 +39,7 @@ def test_reconstruct_command_gives_the_recordings_in_sequence(tmp_path):
 
 
 def test_reconstruct_command_uses_an_ungated_segmentation_model_if_not_given(tmp_path):
-    # The DeepReefMap default needs the gated DINOv3 backbone, which needs a login.
+    # The DeepReefMap default uses the gated DINOv3 backbone, which operates only after a login.
     default = reconstruct_command([Path("a.MP4")], camera_profile="p", out_dir=tmp_path)
     chosen = reconstruct_command(
         [Path("a.MP4")], camera_profile="p", out_dir=tmp_path, segmentation="seg-x"
