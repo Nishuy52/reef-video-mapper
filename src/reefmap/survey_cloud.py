@@ -8,6 +8,9 @@ from reefmap.las import ply_to_las
 
 # LingBot-Map has an Apache-2.0 licence and it operates on long Recordings.
 DEFAULT_MAPPING = "lingbot_map"
+# This SegFormer model has an Apache-2.0 licence and the 39 Coralscapes V2 classes. The DeepReefMap
+# default uses the gated DINOv3 backbone, which needs a Hugging Face login and an accepted licence.
+DEFAULT_SEGMENTATION = "coralscapesv2-segformer-b5"
 
 Runner = Callable[..., object]
 
@@ -19,6 +22,7 @@ def reconstruct_command(
     mapping: str = DEFAULT_MAPPING,
     begin: float | None = None,
     end: float | None = None,
+    segmentation: str = DEFAULT_SEGMENTATION,
 ) -> list[str]:
     """Give the DeepReefMap command that reconstructs the Recordings."""
     for recording in recordings:
@@ -33,6 +37,8 @@ def reconstruct_command(
         camera_profile,
         "--mapping",
         mapping,
+        "--segmentation",
+        segmentation,
         "--out",
         str(out_dir / "deepreefmap"),
         "--no-viser",
@@ -51,6 +57,7 @@ def make_survey_cloud(
     mapping: str = DEFAULT_MAPPING,
     begin: float | None = None,
     end: float | None = None,
+    segmentation: str = DEFAULT_SEGMENTATION,
     run: Runner = subprocess.run,
 ) -> Path:
     """Reconstruct the Recordings. Write the Survey Cloud as a LAS file."""
@@ -58,7 +65,15 @@ def make_survey_cloud(
         if not recording.is_file():
             raise FileNotFoundError(f"the Recording {recording} does not exist")
     out_dir.mkdir(parents=True, exist_ok=True)
-    command = reconstruct_command(recordings, camera_profile, out_dir, mapping, begin, end)
+    command = reconstruct_command(
+        recordings,
+        camera_profile,
+        out_dir,
+        mapping=mapping,
+        begin=begin,
+        end=end,
+        segmentation=segmentation,
+    )
     run(command, check=True)
     ply_path = out_dir / "deepreefmap" / "semantic_reference_cloud.ply"
     if not ply_path.is_file():

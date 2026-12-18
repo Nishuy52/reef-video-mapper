@@ -6,7 +6,7 @@ from pathlib import Path
 
 from reefmap import __version__
 from reefmap.las import ply_to_las
-from reefmap.survey_cloud import DEFAULT_MAPPING, make_survey_cloud
+from reefmap.survey_cloud import DEFAULT_MAPPING, DEFAULT_SEGMENTATION, make_survey_cloud
 
 
 def main(argv: Sequence[str] | None = None) -> None:
@@ -36,6 +36,11 @@ def main(argv: Sequence[str] | None = None) -> None:
     survey_cloud.add_argument(
         "--mapping", default=DEFAULT_MAPPING, help="the DeepReefMap mapping backend"
     )
+    survey_cloud.add_argument(
+        "--segmentation",
+        default=DEFAULT_SEGMENTATION,
+        help="the DeepReefMap segmentation model",
+    )
     survey_cloud.add_argument("--begin", type=float, help="the begin time in seconds")
     survey_cloud.add_argument("--end", type=float, help="the end time in seconds")
 
@@ -50,5 +55,6 @@ def main(argv: Sequence[str] | None = None) -> None:
             mapping=args.mapping,
             begin=args.begin,
             end=args.end,
+            segmentation=args.segmentation,
         )
         print(las_path)
