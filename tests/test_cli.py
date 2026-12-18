@@ -100,3 +100,18 @@ def test_usable_segments_writes_the_json_file(tmp_path, monkeypatch):
     assert received["min_length"] == 20.0
     assert received["max_gap"] == 5.0
     assert '"begin": 1.0' in (tmp_path / "segments.json").read_text()
+
+
+def test_export_copc_writes_a_copc_file(tmp_path):
+    import laspy
+    import numpy as np
+
+    header = laspy.LasHeader(point_format=7, version="1.4")
+    las = laspy.LasData(header)
+    las.x, las.y, las.z = np.array([1.0, 2.0]), np.array([3.0, 4.0]), np.array([5.0, 6.0])
+    las.write(tmp_path / "cloud.las")
+
+    main(["export-copc", str(tmp_path / "cloud.las"), str(tmp_path / "cloud.copc.laz")])
+
+    with laspy.CopcReader.open(tmp_path / "cloud.copc.laz") as reader:
+        assert len(reader.query()) == 2

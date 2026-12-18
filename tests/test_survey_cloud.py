@@ -23,6 +23,17 @@ def test_reconstruct_command_gives_the_recordings_in_sequence(tmp_path):
     assert "--no-viser" in command
 
 
+def test_reconstruct_command_uses_an_ungated_segmentation_model_if_not_given(tmp_path):
+    # The DeepReefMap default needs the gated DINOv3 backbone, which needs a login.
+    default = reconstruct_command([Path("a.MP4")], camera_profile="p", out_dir=tmp_path)
+    chosen = reconstruct_command(
+        [Path("a.MP4")], camera_profile="p", out_dir=tmp_path, segmentation="seg-x"
+    )
+
+    assert default[default.index("--segmentation") + 1] == "coralscapesv2-segformer-b5"
+    assert chosen[chosen.index("--segmentation") + 1] == "seg-x"
+
+
 def test_reconstruct_command_adds_the_begin_and_end_times_only_if_given(tmp_path):
     without = reconstruct_command([Path("a.MP4")], camera_profile="p", out_dir=tmp_path)
     with_times = reconstruct_command(
