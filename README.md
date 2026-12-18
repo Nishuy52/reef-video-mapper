@@ -33,7 +33,7 @@ A command on a laptop will send the Recordings to the cluster. It will start the
 
 ## Publication
 
-The project puts the Potree viewer and a small sample cloud on GitHub Pages. It puts the full clouds on Hugging Face Datasets.
+The project puts the Potree viewer on GitHub Pages. It puts the clouds on Hugging Face Datasets as COPC files. Refer to [docs/viewer.md](docs/viewer.md).
 
 ## Text rules
 
