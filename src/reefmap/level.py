@@ -1,7 +1,7 @@
 """Find the up direction of a Survey Cloud, and turn the cloud so that up is +z.
 
 DeepReefMap gives the cloud in the coordinates of the first camera. These coordinates have no
-relation to gravity, so a viewer shows the reef at an angle. A robot also needs a level cloud.
+relation to gravity, so a viewer shows the reef at an angle. A robot also must have a level cloud.
 
 The best source of the up direction is the gravity sensor of the Source Camera. It measures
 gravity in the coordinates of the camera, in all directions that the camera looks. The camera
@@ -18,8 +18,8 @@ from enum import Enum
 import numpy as np
 
 # The mean of the unit gravity vectors in the cloud coordinates must have this length. A shorter
-# mean shows that the vectors do not agree, for example because the telemetry is not
-# synchronized with the frames.
+# mean shows that the vectors do not agree. For example, the gravity values and the frames do
+# not start at the same time.
 _MIN_GRAVITY_AGREEMENT = 0.7
 # The plane of the reef is clear only if the cloud is this many times wider than it is rough.
 _MIN_PLANE_RATIO = 1.5
@@ -54,6 +54,11 @@ def find_up(
     down directions in camera coordinates.
     """
     if camera_rotations is not None and gravity is not None:
+        if gravity.shape != (len(camera_rotations), 3):
+            raise ValueError(
+                f"there are {len(camera_rotations)} camera rotations "
+                f"but {len(gravity)} gravity values"
+            )
         up = _up_from_gravity(camera_rotations, gravity)
         if up is not None:
             return UpDirection(up, UpSource.GRAVITY)
@@ -94,10 +99,13 @@ def _up_from_geometry(points: np.ndarray, camera_positions: np.ndarray) -> np.nd
     # part along the line.
     to_cameras = camera_positions.mean(axis=0) - center
     across = to_cameras - (to_cameras @ axes[0]) * axes[0]
+    normal = axes[2] if axes[2] @ across >= 0 else -axes[2]
+    if np.linalg.norm(across) < 1e-9:
+        # The cameras are on the line of the reef, so they do not show a side. Use the plane.
+        return normal
     across /= np.linalg.norm(across)
     # The normal of the plane is more accurate. But on a narrow strip, the plane can be a wall
     # along the strip. Use the normal only if the plane is clear and the cameras are above it.
-    normal = axes[2] if axes[2] @ across >= 0 else -axes[2]
     if spread[1] >= _MIN_PLANE_RATIO * spread[2] and normal @ across >= _MIN_NORMAL_AGREEMENT:
         return normal
     return across

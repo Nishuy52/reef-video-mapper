@@ -14,7 +14,7 @@ def _rotation(axis, degrees):
 
 
 def _strip(count=4000, seed=0):
-    """Make a long, narrow reef strip on the plane z = 0, as a transect gives."""
+    """Make a long, narrow reef strip on the plane z = 0, as a Survey along a line gives."""
     rng = np.random.default_rng(seed)
     x = rng.uniform(0.0, 20.0, count)
     y = rng.uniform(-1.0, 1.0, count)
@@ -79,7 +79,7 @@ def test_find_up_puts_the_cameras_above_the_reef_without_gravity():
 
 def test_find_up_does_not_use_gravity_that_changes_direction_too_much():
     # Random gravity values do not agree on one direction. The sensor values are then not
-    # correct, for example if the telemetry and the frames are not synchronized.
+    # correct, for example if the gravity values and the frames do not start at the same time.
     rotations = _looking_around_rotations()
     gravity = np.random.default_rng(3).normal(size=(200, 3))
 
@@ -107,7 +107,8 @@ def test_rotation_to_up_turns_down_to_up():
 
 
 def test_find_up_without_gravity_on_a_strip_that_is_almost_as_wide_as_it_is_rough():
-    # The plane of a very narrow, rough strip is not clear. The cameras above it give up.
+    # The plane of a very narrow, rough strip is not clear.
+    # The cameras above the strip give the up direction.
     points = _strip()
     points[:, 1] *= 0.15
     points[:, 2] *= 1.5
@@ -116,3 +117,19 @@ def test_find_up_without_gravity_on_a_strip_that_is_almost_as_wide_as_it_is_roug
 
     assert up.source is UpSource.GEOMETRY
     assert np.degrees(np.arccos(up.direction @ [0.0, 0.0, 1.0])) < 10.0
+
+
+def test_find_up_without_gravity_uses_the_plane_if_the_cameras_are_on_the_line_of_the_strip():
+    # The cameras are on the plane, on the line of the strip, so they give no direction across it.
+    cameras = _cameras(height=0.0)
+
+    up = find_up(_strip(), cameras, None, None)
+
+    assert abs(up.direction @ [0.0, 0.0, 1.0]) > 0.99
+
+
+def test_find_up_refuses_gravity_values_for_a_different_number_of_frames():
+    rotations = _looking_around_rotations(count=200)
+
+    with pytest.raises(ValueError, match="200 camera rotations but 150 gravity values"):
+        find_up(_strip(), _cameras(), rotations, np.tile([0.0, 0.0, -1.0], (150, 1)))
