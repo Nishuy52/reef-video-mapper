@@ -93,8 +93,10 @@ DeepReefMap does not read a 360° Recording. Cut it into Virtual Views first.
 3. Submit a CPU job that cuts the Virtual Views:
 
    ```bash
-   sbatch -p normal -t 3:00:00 -c 8 --mem=16G --wrap "uv run --project ~/reef-video-mapper --no-sync reefmap virtual-views ~/reef-data/<site>/<survey>/VID_360.mp4 --out ~/reef-views/<survey>"
+   sbatch -p normal -t 3:00:00 -c 8 --mem=16G --wrap "$HOME/.local/bin/uv run --project $HOME/reef-video-mapper --no-sync reefmap virtual-views $HOME/reef-data/<site>/<survey>/VID_360.mp4 --out $HOME/reef-views/<survey>"
    ```
+
+   The job does not find `uv` on the `PATH`. For this reason, the command gives the full path of `uv`.
 
 4. Go to the output directory. DeepReefMap reads the camera profile from `camera_profiles/` in this directory.
 
